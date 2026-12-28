@@ -291,7 +291,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
 @media (prefers-reduced-motion:reduce){#stage *{animation-duration:1ms !important}}
 
 #stage p,#stage h1,#stage h2,#stage h3,#stage li{white-space:nowrap !important}
-html,body{position:fixed;inset:0;width:100%;overscroll-behavior:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html,body{position:fixed;left:0;top:0;right:0;bottom:0;width:100%;overscroll-behavior:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #ui button{flex:none;padding:0}
 body.touch #ui{height:auto;bottom:calc(20px + env(safe-area-inset-bottom));gap:22px;font-size:15px}
 body.touch #ui button{width:50px;height:50px;font-size:19px}
@@ -309,10 +309,10 @@ body.rot #ui button{background:rgba(31,31,29,.75)}
 <div id="bar"></div>
 <div id="stage">
 <section id="cover" class="cover" style="padding:128px;background:#1F1F1D;justify-content:center;align-items:center">
-<img src="a/56b1971644b47b31f7fab8aeaef81893_84b1.jpg" alt="Candlelit wedding dinner at Villa Miani at dusk, with the dome of St Peter’s and Rome behind" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;filter:saturate(1.4)">
+<img data-src="a/56b1971644b47b31f7fab8aeaef81893_84b1.jpg" alt="Candlelit wedding dinner at Villa Miani at dusk, with the dome of St Peter’s and Rome behind" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;filter:saturate(1.4)">
 <div class="veil0" style="position:absolute;left:0;width:1920px;height:1080px;background:#1F1F1D;opacity:0.42;top:50%;transform:translateY(-50%)"></div>
 <div class="shade" style="top:560px;height:520px;background:linear-gradient(to top, rgba(31,31,29,0.8) 0%, rgba(31,31,29,0.5) 45%, rgba(31,31,29,0) 100%);opacity:0.44"></div>
-<img src="a/d06ffcb09f074e58cfd014a0afc8d96c.png" alt="Blooming Eventi logo, wedding and event planner" style="position:absolute;width:336px;height:160px;object-fit:contain;top:850px;left:792px">
+<img data-src="a/d06ffcb09f074e58cfd014a0afc8d96c.png" alt="Blooming Eventi logo, wedding and event planner" style="position:absolute;width:336px;height:160px;object-fit:contain;top:850px;left:792px">
 <div class="center" style="position:absolute;left:210px;top:330px;width:1500px;display:flex;flex-direction:column;align-items:center;gap:30px;color:#FBFAF8">
 <p style="font-size:22px;letter-spacing:9px;text-transform:uppercase;text-align:center;translate:0 -20px">A private introduction to</p>
 <h1 style="font-weight:300;text-align:center;color:#FBFAF8;font-family:Zodiak, Georgia, serif;line-height:1.15;font-size:78px;translate:0 -20px">The House of&nbsp;<br><i>Blooming Eventi</i></h1>
@@ -323,7 +323,7 @@ body.rot #ui button{background:rgba(31,31,29,.75)}
 </section>
 
 <section id="house">
-<img class="bleed" src="a/52fa0f1062fdcc13455420ba92224b7e.jpg" alt="Bride in a lace dress seen from behind on a stone balcony over the lake" style="width:620px;box-sizing:border-box">
+<img class="bleed" data-src="a/52fa0f1062fdcc13455420ba92224b7e.jpg" alt="Bride in a lace dress seen from behind on a stone balcony over the lake" style="width:620px;box-sizing:border-box">
 <div class="roomy" style="width:1070px;display:flex;flex-direction:column;gap:38px">
 <div class="head"><p class="eyebrow"><span class="enum">02</span> · The House of Blooming Eventi</p><h2>A World of Distinction.<br><i>A Vision Without Compromise.</i></h2></div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px">
@@ -350,7 +350,7 @@ body.rot #ui button{background:rgba(31,31,29,.75)}
 </section>
 
 <section id="press" style="padding:0;background:#1F1F1D">
-<video class="full" style="object-fit:cover" src="a/8b3150ae2bf068302c536b219e3d6e54.mp4" poster="a/fcee81204c3ce0dfea670e1932b6dd05.jpg" aria-label="Film with short moments from Blooming Eventi weddings: villas on the lake, music and fireworks" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><img class="vposter" src="a/fcee81204c3ce0dfea670e1932b6dd05.jpg" alt="" aria-hidden="true">
+<video class="full" style="object-fit:cover" data-src="a/8b3150ae2bf068302c536b219e3d6e54.mp4" data-poster="a/fcee81204c3ce0dfea670e1932b6dd05.jpg" aria-label="Film with short moments from Blooming Eventi weddings: villas on the lake, music and fireworks" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="metadata"></video><img class="vposter" data-src="a/fcee81204c3ce0dfea670e1932b6dd05.jpg" alt="" aria-hidden="true">
 <div class="shade" style="top:780px;height:300px"></div>
 <div class="nostop" style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:rgba(31,31,29,0.02)"></div>
 <div class="presspanel">
@@ -362,19 +362,19 @@ body.rot #ui button{background:rgba(31,31,29,.75)}
 <div class="prt">
 <div class="rowlab"><p class="label">Awards</p><div class="hr"></div></div>
 <div class="wreaths">
-<div class="wreath"><img src="a/b376fa3536b0944d41172e0e11985472.svg" alt="Laurel wreath" style="position:absolute;left:0;top:0;width:280px;height:280px"><p class="wz" style="position:absolute;left:0;top:2px;width:280px">Wezoree</p><div class="wt" style="position:absolute;left:30px;top:84px;width:220px;height:140px"><p class="w1">World’s Best<br>Planners</p><p class="w2">2025</p></div></div>
-<div class="wreath"><img src="a/b376fa3536b0944d41172e0e11985472.svg" alt="Laurel wreath" style="position:absolute;left:0;top:0;width:280px;height:280px"><p class="wz" style="position:absolute;left:0;top:2px;width:280px">Wezoree</p><div class="wt" style="position:absolute;left:30px;top:84px;width:220px;height:140px"><p class="w1">Top <span style="color:#D9BE7C">20</span><br>Planners</p><p class="w3">Italy<br>2026</p></div></div>
-<div class="wreath"><img src="a/b376fa3536b0944d41172e0e11985472.svg" alt="Laurel wreath" style="position:absolute;left:0;top:0;width:280px;height:280px"><p class="wz" style="position:absolute;left:0;top:2px;width:280px">Wezoree</p><div class="wt" style="position:absolute;left:30px;top:84px;width:220px;height:140px"><p class="w1">Top <span style="color:#D9BE7C">5</span><br>Planners</p><p class="w3">Monaco<br>2026</p></div></div>
+<div class="wreath"><img data-src="a/b376fa3536b0944d41172e0e11985472.svg" alt="Laurel wreath" style="position:absolute;left:0;top:0;width:280px;height:280px"><p class="wz" style="position:absolute;left:0;top:2px;width:280px">Wezoree</p><div class="wt" style="position:absolute;left:30px;top:84px;width:220px;height:140px"><p class="w1">World’s Best<br>Planners</p><p class="w2">2025</p></div></div>
+<div class="wreath"><img data-src="a/b376fa3536b0944d41172e0e11985472.svg" alt="Laurel wreath" style="position:absolute;left:0;top:0;width:280px;height:280px"><p class="wz" style="position:absolute;left:0;top:2px;width:280px">Wezoree</p><div class="wt" style="position:absolute;left:30px;top:84px;width:220px;height:140px"><p class="w1">Top <span style="color:#D9BE7C">20</span><br>Planners</p><p class="w3">Italy<br>2026</p></div></div>
+<div class="wreath"><img data-src="a/b376fa3536b0944d41172e0e11985472.svg" alt="Laurel wreath" style="position:absolute;left:0;top:0;width:280px;height:280px"><p class="wz" style="position:absolute;left:0;top:2px;width:280px">Wezoree</p><div class="wt" style="position:absolute;left:30px;top:84px;width:220px;height:140px"><p class="w1">Top <span style="color:#D9BE7C">5</span><br>Planners</p><p class="w3">Monaco<br>2026</p></div></div>
 </div>
 <div class="rowlab"><p class="label" style="transform:translate(0, 13px)">As featured in</p><div class="hr" style="transform:translate(0, 13px)"></div></div>
-<div class="logos"><img src="a/d64722821700b01c14a118931c279cce.png" alt="Wezoree" style="width:172px;height:35px;flex:0 0 auto"><div class="vr"></div><img src="a/cea18e1dba88eb69c150d244a600917e.png" alt="Brides" style="width:133px;height:35px;flex:0 0 auto"><div class="vr"></div><img src="a/6dccd20ba25f52593af42eabe3e1c207.png" alt="Vogue" style="width:124px;height:35px;flex:0 0 auto"><div class="vr"></div><img src="a/3f668ecfb05739951c800d7d621f0e5d.png" alt="Elle" style="width:83px;height:35px;flex:0 0 auto"><div class="vr"></div><img src="a/98e8dd7c09c9ed14d2923db7272bf016.png" alt="The Wed" style="width:185px;height:30px;flex:0 0 auto"></div>
+<div class="logos"><img data-src="a/d64722821700b01c14a118931c279cce.png" alt="Wezoree" style="width:172px;height:35px;flex:0 0 auto"><div class="vr"></div><img data-src="a/cea18e1dba88eb69c150d244a600917e.png" alt="Brides" style="width:133px;height:35px;flex:0 0 auto"><div class="vr"></div><img data-src="a/6dccd20ba25f52593af42eabe3e1c207.png" alt="Vogue" style="width:124px;height:35px;flex:0 0 auto"><div class="vr"></div><img data-src="a/3f668ecfb05739951c800d7d621f0e5d.png" alt="Elle" style="width:83px;height:35px;flex:0 0 auto"><div class="vr"></div><img data-src="a/98e8dd7c09c9ed14d2923db7272bf016.png" alt="The Wed" style="width:185px;height:30px;flex:0 0 auto"></div>
 </div>
 </div>
 <div class="foot light"><p>The House of Blooming Eventi</p><p class="pn"></p></div>
 </section>
 
 <section id="founder">
-<img class="bleed" src="a/de9bea30f6d2c0bb1264bd9db2fc814d.jpg" alt="Portrait of Mariane Vitoria, founder of Blooming Eventi" style="width:740px;box-sizing:border-box">
+<img class="bleed" data-src="a/de9bea30f6d2c0bb1264bd9db2fc814d.jpg" alt="Portrait of Mariane Vitoria, founder of Blooming Eventi" style="width:740px;box-sizing:border-box">
 <div style="width:930px;display:flex;flex-direction:column;gap:32px">
 <div class="head"><p class="eyebrow"><span class="enum">04</span> · A note from the founder</p><h2>A Personal Vision.<br><i>An Extraordinary Experience.</i></h2></div>
 <div class="bodytext">
@@ -406,7 +406,7 @@ body.rot #ui button{background:rgba(31,31,29,.75)}
 </div>
 </div>
 <div class="foot half" style="width:910px" id="e4-1wx9hz8"><p>The House of Blooming Eventi</p><p class="pn"></p></div>
-<img class="bleed" src="a/0d9a1a6101bf1c1b21a8c6601ddcaa22.webp" alt="Bride and groom on a terrace above the sea" style="top:0;width:770px;height:1080px;box-sizing:border-box" id="208a6efe">
+<img class="bleed" data-src="a/0d9a1a6101bf1c1b21a8c6601ddcaa22.webp" alt="Bride and groom on a terrace above the sea" style="top:0;width:770px;height:1080px;box-sizing:border-box" id="208a6efe">
 </section>
 
 <section id="difference">
@@ -420,7 +420,7 @@ body.rot #ui button{background:rgba(31,31,29,.75)}
 </div>
 </div>
 </div>
-<img src="a/d338d3c735913f98b8502fcbfde05b23_5032.jpg" alt="Historic villa on the lake with guests and tables on the waterfront terrace" style="position:absolute;left:128px;width:1664px;object-fit:cover;top:385px;height:262px;box-sizing:border-box">
+<img data-src="a/d338d3c735913f98b8502fcbfde05b23_5032.jpg" alt="Historic villa on the lake with guests and tables on the waterfront terrace" style="position:absolute;left:128px;width:1664px;object-fit:cover;top:385px;height:262px;box-sizing:border-box">
 <div style="position:absolute;left:128px;top:696px;width:392px;height:88px;box-sizing:border-box;border:1px solid #D8D1C8;padding:12px 24px;display:flex;flex-direction:column;align-items:center;gap:4px"><p class="n" style="font-size:15px;letter-spacing:4px;line-height:1.3;color:#A08B58">01</p><h3>Planning</h3></div>
 <div style="position:absolute;left:552px;top:696px;width:392px;height:88px;box-sizing:border-box;border:1px solid #D8D1C8;padding:12px 24px;display:flex;flex-direction:column;align-items:center;gap:4px"><p class="n" style="font-size:15px;letter-spacing:4px;line-height:1.3;color:#A08B58">02</p><h3>Design</h3></div>
 <div style="position:absolute;left:976px;top:696px;width:392px;height:88px;box-sizing:border-box;border:1px solid #D8D1C8;padding:12px 24px;display:flex;flex-direction:column;align-items:center;gap:4px"><p class="n" style="font-size:15px;letter-spacing:4px;line-height:1.3;color:#A08B58">03</p><h3>Production</h3></div>
@@ -442,17 +442,17 @@ body.rot #ui button{background:rgba(31,31,29,.75)}
 </div>
 <h3 style="translate:0 33px">A Guest Journey, Thoughtfully Coordinated</h3>
 <div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:32px">
-<div class="cell pic"><video class="" style="width:392px;height:250px;object-fit:cover;transform:translate(0, 33px)" src="a/949e498049f38cd71d7124655169c3ce.mp4" poster="a/428de8b4c80c9f6106c1fab32a253b36.jpg" aria-label="Villa on an Italian lake, then the couple on a motorboat" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><p class="n" style="font-size:15px;letter-spacing:4px;color:#A08B58;transform:translate(0, 33px)">01</p><h3 style="transform:translate(0, 33px)">Before Arrival</h3><p class="cap" style="font-size:14px;transform:translate(0, 33px)">A clear point of contact for agreed guest questions;<br>accommodation choices and rooming lists; arrival information;<br>transfer planning; dietary, family and accessibility requirements<br>gathered where appropriate.</p></div>
-<div class="cell pic"><video class="" style="width:392px;height:250px;object-fit:cover;transform:translate(0, 33px)" src="a/4260096db30a47f3bae0b9a63da3eb57.mp4" poster="a/04f195f87f457cf9321eac8d059ba4db.jpg" aria-label="Two guests wave from the lake shore, then the couple waves from a boat" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><p class="n" style="font-size:15px;letter-spacing:4px;color:#A08B58;transform:translate(0, 33px)">02</p><h3 style="transform:translate(0, 33px)">A Considered Welcome</h3><p class="cap" style="font-size:14px;transform:translate(0, 33px)">Coordinated arrival windows and drivers; check-in information;<br>welcome itineraries, amenities and local recommendations.</p></div>
-<div class="cell pic"><video class="" style="width:392px;height:250px;object-fit:cover;transform:translate(0, 33px)" src="a/088d1aa5abb8c42875509e2a90a32971.mp4" poster="a/5deb187fad7d02999166a6f859ffb79e.jpg" aria-label="Live band during dinner by the lake, then the three singers up close" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><p class="n" style="font-size:15px;letter-spacing:4px;color:#A08B58;transform:translate(0, 33px)">03</p><h3 style="transform:translate(0, 33px)">Across the Celebrations</h3><p class="cap" style="font-size:14px;transform:translate(0, 33px)">Event-by-event itineraries, coordinated transport,<br>guest communications and assistance with agreed<br>individual requests.</p></div>
-<div class="cell pic"><video class="" style="width:392px;height:250px;object-fit:cover;transform:translate(0, 33px)" src="a/86844397b51e0a462474e96991dbe862.mp4" poster="a/4bd7d85a907a1fd8217b2d19d64a4d81.jpg" aria-label="Fireworks over the villa on the lake, then the couple watching them" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><p class="n" style="font-size:15px;letter-spacing:4px;color:#A08B58;transform:translate(0, 33px)">04</p><h3 style="transform:translate(0, 33px)">Beyond the Events</h3><p class="cap" style="font-size:14px;transform:translate(0, 33px)">Curated dining and destination experiences, departure logistics<br>and support through the end of the agreed concierge period.</p></div>
+<div class="cell pic"><video class="" style="width:392px;height:250px;object-fit:cover;transform:translate(0, 33px)" data-src="a/949e498049f38cd71d7124655169c3ce.mp4" data-poster="a/428de8b4c80c9f6106c1fab32a253b36.jpg" aria-label="Villa on an Italian lake, then the couple on a motorboat" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="metadata"></video><p class="n" style="font-size:15px;letter-spacing:4px;color:#A08B58;transform:translate(0, 33px)">01</p><h3 style="transform:translate(0, 33px)">Before Arrival</h3><p class="cap" style="font-size:14px;transform:translate(0, 33px)">A clear point of contact for agreed guest questions;<br>accommodation choices and rooming lists; arrival information;<br>transfer planning; dietary, family and accessibility requirements<br>gathered where appropriate.</p></div>
+<div class="cell pic"><video class="" style="width:392px;height:250px;object-fit:cover;transform:translate(0, 33px)" data-src="a/4260096db30a47f3bae0b9a63da3eb57.mp4" data-poster="a/04f195f87f457cf9321eac8d059ba4db.jpg" aria-label="Two guests wave from the lake shore, then the couple waves from a boat" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="metadata"></video><p class="n" style="font-size:15px;letter-spacing:4px;color:#A08B58;transform:translate(0, 33px)">02</p><h3 style="transform:translate(0, 33px)">A Considered Welcome</h3><p class="cap" style="font-size:14px;transform:translate(0, 33px)">Coordinated arrival windows and drivers; check-in information;<br>welcome itineraries, amenities and local recommendations.</p></div>
+<div class="cell pic"><video class="" style="width:392px;height:250px;object-fit:cover;transform:translate(0, 33px)" data-src="a/088d1aa5abb8c42875509e2a90a32971.mp4" data-poster="a/5deb187fad7d02999166a6f859ffb79e.jpg" aria-label="Live band during dinner by the lake, then the three singers up close" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="metadata"></video><p class="n" style="font-size:15px;letter-spacing:4px;color:#A08B58;transform:translate(0, 33px)">03</p><h3 style="transform:translate(0, 33px)">Across the Celebrations</h3><p class="cap" style="font-size:14px;transform:translate(0, 33px)">Event-by-event itineraries, coordinated transport,<br>guest communications and assistance with agreed<br>individual requests.</p></div>
+<div class="cell pic"><video class="" style="width:392px;height:250px;object-fit:cover;transform:translate(0, 33px)" data-src="a/86844397b51e0a462474e96991dbe862.mp4" data-poster="a/4bd7d85a907a1fd8217b2d19d64a4d81.jpg" aria-label="Fireworks over the villa on the lake, then the couple watching them" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="metadata"></video><p class="n" style="font-size:15px;letter-spacing:4px;color:#A08B58;transform:translate(0, 33px)">04</p><h3 style="transform:translate(0, 33px)">Beyond the Events</h3><p class="cap" style="font-size:14px;transform:translate(0, 33px)">Curated dining and destination experiences, departure logistics<br>and support through the end of the agreed concierge period.</p></div>
 </div>
 <p class="quote" style="translate:0 48px">The result is a guest experience that feels intuitive to the people attending, supported by meticulous planning behind the scenes.</p>
 <div class="foot"><p>The House of Blooming Eventi</p><p class="pn"></p></div>
 </section>
 
 <section id="planning">
-<img class="bleed" src="a/e657387060621fc4204508f73a4e7acb.jpg" alt="Singers on a white monogram dance floor at a night dinner, with DJ stage, sound and lighting" style="width:460px;box-sizing:border-box">
+<img class="bleed" data-src="a/e657387060621fc4204508f73a4e7acb.jpg" alt="Singers on a white monogram dance floor at a night dinner, with DJ stage, sound and lighting" style="width:460px;box-sizing:border-box">
 <div style="width:1240px;display:flex;flex-direction:column;gap:24px">
 <div class="head"><p class="eyebrow"><span class="enum">08</span> · Full-service planning &amp; production</p><h2>Every Detail Considered.<br><i>Every Moment Beautifully Orchestrated.</i></h2></div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px">
@@ -474,7 +474,7 @@ body.rot #ui button{background:rgba(31,31,29,.75)}
 </section>
 
 <section id="atelier" class="chapter">
-<img src="a/770eb9311fb1d9b2f0482f0ad4cf1993_61a9.jpg" alt="White ceremony aisle between stone urns full of roses and orchids, with Rome in the distance" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;filter:saturate(0.9)">
+<img data-src="a/770eb9311fb1d9b2f0482f0ad4cf1993_61a9.jpg" alt="White ceremony aisle between stone urns full of roses and orchids, with Rome in the distance" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;filter:saturate(0.9)">
 <div class="shade" style="background:linear-gradient(to top, rgba(31,31,29,0.94) 0%, rgba(31,31,29,0.74) 52%, rgba(31,31,29,0) 100%);top:582px;height:498px;box-sizing:border-box" id="e2-6osdyn"></div>
 <div class="ctext" style="width:1664px;gap:24px;bottom:92px" id="e3-6osdyn">
 <p class="num" style="translate:0 -55px">09 · The Blooming Design Atelier</p>
@@ -497,19 +497,19 @@ body.rot #ui button{background:rgba(31,31,29,.75)}
 <section id="creative" style="gap:28px">
 <div class="head"><p class="eyebrow"><span class="enum">10</span> · The creative experience</p><h2>From Concept <i>to Creation.</i></h2></div>
 <div class="grid six" style="gap:24px 32px">
-<div class="cell pic" style="gap:8px"><img src="a/a17dc740f12d842c2b388cd4d4449a6d_4f06.jpg" alt="Moodboard with garden ceremony, flowers and linen tables" style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 20px)"><h3 style="margin-top:4px;transform:translate(0, 20px)">Creative Concept &amp; Art Direction</h3><p class="cap" style="transform:translate(0, 20px)">Moodboards, materials, palettes and artistic direction.</p></div>
-<div class="cell pic" style="gap:8px"><img src="a/3e6005eb642aed8d4a8830e084890150_084e.jpg" alt="Invitation with crest, blush envelope and wax seal" style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 20px)"><h3 style="margin-top:4px;transform:translate(0, 20px)">Visual Identity &amp; Stationery</h3><p class="cap" style="transform:translate(0, 20px)">Monograms, invitation suites, signage and bespoke graphic<br>design concepts.</p></div>
-<div class="cell pic" style="gap:8px"><img src="a/6188faf08e54c860f25eefda39d0e355.webp" alt="Floor plan of a wedding dinner with tables and dance floor" style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 20px)"><h3 style="margin-top:4px;transform:translate(0, 20px)">Spatial Design</h3><p class="cap" style="transform:translate(0, 20px)">Floor plans, guest flow and architectural integration.</p></div>
-<div class="cell pic" style="gap:8px"><img src="a/3b1fd711de3b8bb8fd274b9634637abb_9989.jpg" alt="Table selection: chair, linen, glasses, candelabra and flowers" style="object-fit:cover;width:533px;height:200px;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 29px)"><h3 style="margin-top:4px;transform:translate(0, 29px)">Floral, Furniture &amp; Tablescape</h3><p class="cap" style="transform:translate(0, 29px)">Creative direction for flowers, furnishings and table settings.</p></div>
-<div class="cell pic" style="gap:8px"><img src="a/e34771bab167a916164ea33f8902eb27_cfa9.jpg" alt="Render of a villa and its dinner courtyard lit at night" style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 29px)"><h3 style="margin-top:4px;transform:translate(0, 29px)">Lighting &amp; Scenic Design</h3><p class="cap" style="transform:translate(0, 29px)">Atmospheric lighting, installations and visual environments.</p></div>
-<div class="cell pic" style="gap:8px"><img src="a/4c54b8bc142553c760b2ef444623dc05_a89c.jpg" alt="Render of a ceremony aisle between columns with flowers" style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 29px)"><h3 style="margin-top:4px;transform:translate(0, 29px)">3D Visualizations</h3><p class="cap" style="transform:translate(0, 29px)">Immersive renderings and detailed design presentations.</p></div>
+<div class="cell pic" style="gap:8px"><img data-src="a/a17dc740f12d842c2b388cd4d4449a6d_4f06.jpg" alt="Moodboard with garden ceremony, flowers and linen tables" style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 20px)"><h3 style="margin-top:4px;transform:translate(0, 20px)">Creative Concept &amp; Art Direction</h3><p class="cap" style="transform:translate(0, 20px)">Moodboards, materials, palettes and artistic direction.</p></div>
+<div class="cell pic" style="gap:8px"><img data-src="a/3e6005eb642aed8d4a8830e084890150_084e.jpg" alt="Invitation with crest, blush envelope and wax seal" style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 20px)"><h3 style="margin-top:4px;transform:translate(0, 20px)">Visual Identity &amp; Stationery</h3><p class="cap" style="transform:translate(0, 20px)">Monograms, invitation suites, signage and bespoke graphic<br>design concepts.</p></div>
+<div class="cell pic" style="gap:8px"><img data-src="a/6188faf08e54c860f25eefda39d0e355.webp" alt="Floor plan of a wedding dinner with tables and dance floor" style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 20px)"><h3 style="margin-top:4px;transform:translate(0, 20px)">Spatial Design</h3><p class="cap" style="transform:translate(0, 20px)">Floor plans, guest flow and architectural integration.</p></div>
+<div class="cell pic" style="gap:8px"><img data-src="a/3b1fd711de3b8bb8fd274b9634637abb_9989.jpg" alt="Table selection: chair, linen, glasses, candelabra and flowers" style="object-fit:cover;width:533px;height:200px;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 29px)"><h3 style="margin-top:4px;transform:translate(0, 29px)">Floral, Furniture &amp; Tablescape</h3><p class="cap" style="transform:translate(0, 29px)">Creative direction for flowers, furnishings and table settings.</p></div>
+<div class="cell pic" style="gap:8px"><img data-src="a/e34771bab167a916164ea33f8902eb27_cfa9.jpg" alt="Render of a villa and its dinner courtyard lit at night" style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 29px)"><h3 style="margin-top:4px;transform:translate(0, 29px)">Lighting &amp; Scenic Design</h3><p class="cap" style="transform:translate(0, 29px)">Atmospheric lighting, installations and visual environments.</p></div>
+<div class="cell pic" style="gap:8px"><img data-src="a/4c54b8bc142553c760b2ef444623dc05_a89c.jpg" alt="Render of a ceremony aisle between columns with flowers" style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 29px)"><h3 style="margin-top:4px;transform:translate(0, 29px)">3D Visualizations</h3><p class="cap" style="transform:translate(0, 29px)">Immersive renderings and detailed design presentations.</p></div>
 </div>
 <div style="display:flex;justify-content:space-between;gap:40px"><p class="cap" style="font-size:12px;transform:translate(0, 48px)">Selected concepts and deliverables are defined for each commission in the personalized proposal.</p><p class="cap" style="font-size:12px;transform:translate(0, 48px)">Images: Heja &amp; Boston design project, concepts and 3D visualizations.</p></div>
 <div class="foot"><p>The House of Blooming Eventi</p><p class="pn"></p></div>
 </section>
 
 <section id="inside" style="padding:0;background:#1F1F1D">
-<video class="full" style="object-fit:cover" src="a/770fd5390a678fcdbab18d27c42117ed.mp4" poster="a/a484adbf93c53ee59991f2b045f9dc9b.jpg" aria-label="Film of the design process: trying the table setting, drawing the floor plan, the 3D model, then the finished ceremony and dinner" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><img class="vposter" src="a/a484adbf93c53ee59991f2b045f9dc9b.jpg" alt="" aria-hidden="true">
+<video class="full" style="object-fit:cover" data-src="a/770fd5390a678fcdbab18d27c42117ed.mp4" data-poster="a/a484adbf93c53ee59991f2b045f9dc9b.jpg" aria-label="Film of the design process: trying the table setting, drawing the floor plan, the 3D model, then the finished ceremony and dinner" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="metadata"></video><img class="vposter" data-src="a/a484adbf93c53ee59991f2b045f9dc9b.jpg" alt="" aria-hidden="true">
 <div class="nostop" style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:rgba(31,31,29,0.02)"></div>
 <div class="shade" style="top:380px;height:700px;background:linear-gradient(to top, rgba(31,31,29,0.92) 0%, rgba(31,31,29,0.72) 50%, rgba(31,31,29,0) 100%)"></div>
 <div class="overtext" style="top:676px;width:1120px;gap:14px">
@@ -527,7 +527,7 @@ body.rot #ui button{background:rgba(31,31,29,.75)}
 </section>
 
 <section id="concierge">
-<img class="left-photo" src="a/e38959a5edd37c91adcf83c987aab179_a237.jpg" alt="Guests with white paper parasols watch the ceremony, seen from above" style="object-fit:cover;width:460px;box-sizing:border-box">
+<img class="left-photo" data-src="a/e38959a5edd37c91adcf83c987aab179_a237.jpg" alt="Guests with white paper parasols watch the ceremony, seen from above" style="object-fit:cover;width:460px;box-sizing:border-box">
 <div style="position:absolute;left:552px;top:104px;width:1240px;display:flex;flex-direction:column;gap:30px">
 <div class="head"><p class="eyebrow"><span class="enum">12</span> · Private concierge &amp; guest hospitality</p><h2>The Art of <i>Exceptional Hospitality.</i></h2></div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px">
@@ -549,7 +549,7 @@ body.rot #ui button{background:rgba(31,31,29,.75)}
 
 <section id="stages" style="gap:22px">
 <div class="head"><p class="eyebrow"><span class="enum">13</span> · The planning journey</p><h2>A Thoughtful Journey. <i>An Extraordinary Destination.</i></h2></div>
-<img src="a/bf07c66ed5b7d88fbae9bba3c361ec9b_a089.jpg" alt="Guests at long candlelit tables with white and blush flowers" style="width:1664px;height:206px;object-fit:cover;transform:translate(0, 30px)">
+<img data-src="a/bf07c66ed5b7d88fbae9bba3c361ec9b_a089.jpg" alt="Guests at long candlelit tables with white and blush flowers" style="width:1664px;height:206px;object-fit:cover;transform:translate(0, 30px)">
 <div style="display:grid;grid-template-columns:560px minmax(0,1fr);gap:48px"><h3 style="transform:translate(0, 30px)">Six Stages. One Coordinated Direction.</h3><p class="cap" style="font-size:16px;transform:translate(0, 30px)">Our process balances personal guidance with structured project management. Each stage clarifies the decisions ahead, the information required and<br>the professionals responsible for delivery.</p></div>
 <div class="grid stages" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:28px">
 <div class="svc" style="translate:0 34px"><p class="n">01</p><h3>Discovery &amp;<br>Understanding</h3><p class="cap" style="font-size:14px">We explore your vision, priorities,<br>cultural traditions, guest expectations,<br>preferred destinations and<br>overall investment.</p></div>
@@ -564,7 +564,7 @@ body.rot #ui button{background:rgba(31,31,29,.75)}
 </section>
 
 <section id="investment">
-<img class="bleed" src="a/5bf64672794b478a171b1ba97482f55f.jpg" alt="Dinner tables with white cloths, cane chairs, tall candelabra and flowers in front of a villa" style="width:440px;box-sizing:border-box">
+<img class="bleed" data-src="a/5bf64672794b478a171b1ba97482f55f.jpg" alt="Dinner tables with white cloths, cane chairs, tall candelabra and flowers in front of a villa" style="width:440px;box-sizing:border-box">
 <div style="width:1260px;display:flex;flex-direction:column;gap:32px">
 <div class="head"><p class="eyebrow"><span class="enum">14</span> · Your private investment</p><h2>An Investment <i>in the Extraordinary.</i></h2></div>
 <p class="txt">Every commission is scoped around its event programme, creative ambitions, guest requirements and production complexity. We price our professional work separately from the<br>third-party costs of staging and hosting the celebration.</p>
@@ -592,10 +592,10 @@ body.rot #ui button{background:rgba(31,31,29,.75)}
 </section>
 
 <section id="invitation" class="cover" style="padding:0;background:#1F1F1D">
-<video class="full" style="object-fit:cover" src="a/a4ae10fc504c84197840bbcf701fc8a5.mp4" poster="a/c5f449d1355e67371a85d6a8fe7d5125.jpg" aria-label="Film of Sophie and Cyrus's wedding at Villa Bettoni on Lake Garda: dinner, garden, dancing and fireworks" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><img class="vposter" src="a/c5f449d1355e67371a85d6a8fe7d5125.jpg" alt="" aria-hidden="true">
+<video class="full" style="object-fit:cover" data-src="a/a4ae10fc504c84197840bbcf701fc8a5.mp4" data-poster="a/c5f449d1355e67371a85d6a8fe7d5125.jpg" aria-label="Film of Sophie and Cyrus's wedding at Villa Bettoni on Lake Garda: dinner, garden, dancing and fireworks" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="metadata"></video><img class="vposter" data-src="a/c5f449d1355e67371a85d6a8fe7d5125.jpg" alt="" aria-hidden="true">
 <div class="shade" style="left:0;top:0;width:1920px;height:1080px;background:rgba(31,31,29,0.55)"></div>
 <div class="shade" style="top:560px;height:520px;background:linear-gradient(to top, rgba(31,31,29,0.8) 0%, rgba(31,31,29,0.5) 45%, rgba(31,31,29,0) 100%)"></div>
-<img src="a/d06ffcb09f074e58cfd014a0afc8d96c.png" alt="Blooming Eventi logo, wedding and event planner" style="position:absolute;left:792px;top:850px;width:336px;height:160px;object-fit:contain">
+<img data-src="a/d06ffcb09f074e58cfd014a0afc8d96c.png" alt="Blooming Eventi logo, wedding and event planner" style="position:absolute;left:792px;top:850px;width:336px;height:160px;object-fit:contain">
 <div class="center" style="position:absolute;left:210px;top:277px;width:1500px;display:flex;flex-direction:column;align-items:center;gap:30px;color:#FBFAF8">
 <p style="font-size:22px;letter-spacing:9px;text-transform:uppercase;text-align:center">An invitation to begin</p>
 <h1 style="font-weight:300;text-align:center;color:#FBFAF8;font-family:Zodiak, Georgia, serif;line-height:1.15;font-size:78px;font-style:normal;letter-spacing:0;text-transform:none">Something Extraordinary<br><i>Begins Here.</i></h1>
@@ -612,15 +612,24 @@ body.rot #ui button{background:rgba(31,31,29,.75)}
 <script>
 const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=0;
 S.forEach((s,k)=>s.querySelectorAll('.pn').forEach(p=>p.dataset.n=String(k+1).padStart(2,'0')));
-const B=document.body,touch=matchMedia('(hover:none) and (pointer:coarse)').matches;let rot=false;B.classList.toggle('touch',touch);
+const B=document.body,touch=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);let rot=false;B.classList.toggle('touch',touch);
 const zoomed=()=>window.visualViewport&&visualViewport.scale>1.05;
-function fit(){if(zoomed())return;const W=innerWidth,H=innerHeight,p=H>W;if(!p)rot=false;B.classList.toggle('port',p);B.classList.toggle('land',!p);B.classList.toggle('rot',rot);B.style.setProperty('--h',H+'px');
+function fit(){if(zoomed())return;const W=document.documentElement.clientWidth||innerWidth,H=innerHeight,p=H>W;if(!p)rot=false;B.classList.toggle('port',p);B.classList.toggle('land',!p);B.classList.toggle('rot',rot);B.style.setProperty('--h',H+'px');
  const k=rot?Math.min(H/1920,W/1080):Math.min(W/1920,H/1080);st.style.transform=`translate(-50%,-50%) ${rot?'rotate(90deg) ':''}scale(${k})`}
-addEventListener('orientationchange',()=>setTimeout(fit,300));
+addEventListener('orientationchange',()=>setTimeout(fit,300));addEventListener('load',()=>{fit();setTimeout(fit,600)});
+/* phones with large system text: bring every text back to the size it has on a computer */
+function untext(force){const d=document.createElement('span');d.textContent='MMMMMMMMMM';d.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;letter-spacing:0;font:400 100px Arial,sans-serif';B.appendChild(d);
+ const c=document.createElement('canvas').getContext('2d');c.font='400 100px Arial,sans-serif';const z=force||d.getBoundingClientRect().width/c.measureText(d.textContent).width,q=parseFloat(getComputedStyle(d).fontSize)/100||1;d.remove();
+ if(!(z>0)||Math.abs(z-1)<.02)return z;const E=[...st.querySelectorAll('*')].map(e=>[e,parseFloat(getComputedStyle(e).fontSize)/q]);E.forEach(([e,f])=>e.style.setProperty('font-size',f/z+'px','important'));return z}
+untext();
+/* load only the slides around the current one */
+function pics(k){const s=S[k];return s?[...s.querySelectorAll('img[data-src]')].map(m=>new Promise(ok=>{m.onload=m.onerror=ok;m.src=m.dataset.src;m.removeAttribute('data-src')})):[]}
+function vids(k,on){S[k]&&S[k].querySelectorAll('video').forEach(v=>{if(on){if(!v.getAttribute('src')){if(v.dataset.poster)v.poster=v.dataset.poster;v.src=v.dataset.src}}else if(v.getAttribute('src')){v.pause();v.removeAttribute('src');v.load()}})}
+function near(n){S.forEach((s,k)=>{if(k<n-1||k>n+1)vids(k,false)});vids(n,true);Promise.all(pics(n)).then(()=>{if(i!==n)return;[n+1,n-1,n+2,n+3].forEach(pics);setTimeout(()=>{if(i===n)vids(n+1,true)},1500)})}
 addEventListener('resize',fit);fit();
 function go(n,first){n=Math.max(0,Math.min(S.length-1,n));
  S.forEach(s=>{s.classList.remove('on','fadein');s.querySelectorAll('video').forEach(v=>v.pause())});
- const s=S[n];void s.offsetWidth;s.classList.add('on');if(!first)s.classList.add('fadein');
+ i=n;near(n);const s=S[n];void s.offsetWidth;s.classList.add('on');if(!first)s.classList.add('fadein');
  s.querySelectorAll('video').forEach(v=>{const p=v.nextElementSibling&&v.nextElementSibling.classList.contains('vposter')?v.nextElementSibling:null;if(p)p.classList.remove('gone');v.pause();v.currentTime=0;const show=()=>{if(p)p.classList.add('gone')};v.addEventListener('playing',show,{once:true});v.addEventListener('timeupdate',function t(){if(v.currentTime>0){show();v.removeEventListener('timeupdate',t)}});v.play().catch(()=>{const go=()=>{v.play().catch(()=>{})};window.addEventListener('pointerdown',go,{once:true});window.addEventListener('keydown',go,{once:true})})});
  i=n;document.getElementById('count').textContent=String(n+1).padStart(2,'0')+' / '+S.length;
  document.getElementById('bar').style.width=((n+1)/S.length*100)+'%';history.replaceState(null,'','#'+(n+1));}
