@@ -4,6 +4,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The House of Blooming Eventi</title>
 <style>
+html,body,#stage,#stage *{-webkit-text-size-adjust:100% !important;text-size-adjust:100% !important}
+
 @font-face{font-family:'Zodiak';src:url(a/34342ad4687d0f757dcce5ea15d3cd3c.woff2) format('woff2');font-weight:300;font-style:normal;font-display:block}
 @font-face{font-family:'Zodiak';src:url(a/c8ac8056a92dd7b1a6b14333df83bf1d.woff2) format('woff2');font-weight:300;font-style:italic;font-display:block}
 @font-face{font-family:'Switzer';src:url(a/053b8741577e2c61b3dc1aada57cf476.woff2) format('woff2');font-weight:300;font-style:normal;font-display:block}
@@ -287,305 +289,319 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
 #ui button{background:rgba(31,31,29,.55);border:1px solid rgba(251,250,248,.35);color:#FBFAF8;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:16px}
 #bar{position:fixed;left:0;top:0;height:2px;background:#B79A5B;z-index:10;transition:width .5s}
 @media (prefers-reduced-motion:reduce){#stage *{animation-duration:1ms !important}}
+
+html,body{position:fixed;inset:0;width:100%;overscroll-behavior:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#ui button{flex:none;padding:0}
+body.touch #ui{height:auto;bottom:calc(20px + env(safe-area-inset-bottom));gap:22px;font-size:15px}
+body.touch #ui button{width:50px;height:50px;font-size:19px}
+body.touch.port:not(.rot) #ui,body.touch.land #ui{opacity:1}
+body.touch.land #ui{top:0;bottom:0;height:auto;justify-content:space-between;padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));pointer-events:none}
+body.touch.land #ui button{pointer-events:auto;width:44px;height:44px}
+body.touch.land #count,body.touch.land #fs{display:none}
+body.rot #ui{left:0;right:auto;top:0;bottom:auto;width:var(--h);height:70px;transform-origin:0 0;transform:translateX(70px) rotate(90deg)}
+body.rot #ui:not(.show){pointer-events:none}
+body.rot #bar{display:none}
+body.rot #count{background:rgba(31,31,29,.55);padding:10px 14px;border-radius:20px}
+body.rot #ui button{background:rgba(31,31,29,.75)}
 </style></head><body>
 <div id="bar"></div>
 <div id="stage">
 <section id="cover" class="cover" style="padding:128px;background:#1F1F1D;justify-content:center;align-items:center">
-<img src="a/56b1971644b47b31f7fab8aeaef81893_84b1.jpg" alt="Candlelit wedding dinner at Villa Miani at dusk, with the dome of St Peter’s and Rome behind" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;filter:saturate(1.4)" >
+<img src="a/56b1971644b47b31f7fab8aeaef81893_84b1.jpg" alt="Candlelit wedding dinner at Villa Miani at dusk, with the dome of St Peter’s and Rome behind" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;filter:saturate(1.4)">
 <div class="veil0" style="position:absolute;left:0;width:1920px;height:1080px;background:#1F1F1D;opacity:0.42;top:50%;transform:translateY(-50%)"></div>
 <div class="shade" style="top:560px;height:520px;background:linear-gradient(to top, rgba(31,31,29,0.8) 0%, rgba(31,31,29,0.5) 45%, rgba(31,31,29,0) 100%);opacity:0.44"></div>
 <img src="a/d06ffcb09f074e58cfd014a0afc8d96c.png" alt="Blooming Eventi logo, wedding and event planner" style="position:absolute;width:336px;height:160px;object-fit:contain;top:850px;left:792px">
 <div class="center" style="position:absolute;left:210px;top:330px;width:1500px;display:flex;flex-direction:column;align-items:center;gap:30px;color:#FBFAF8">
-<p style="font-size:22px;letter-spacing:9px;text-transform:uppercase;text-align:center;translate:0 -20px">A private introduction to</p>
-<h1 style="font-weight:300;text-align:center;color:#FBFAF8;font-family:Zodiak, Georgia, serif;line-height:1.15;font-size:78px;translate:0 -20px">The House of&nbsp;<br><i>Blooming Eventi</i></h1>
+<p style="font-size: 22px; letter-spacing: 9px; text-transform: uppercase; text-align: center; translate: 0px -20px; white-space: nowrap;">A private introduction to</p>
+<h1 style="font-weight: 300; text-align: center; color: rgb(251, 250, 248); font-family: Zodiak, Georgia, serif; line-height: 1.15; font-size: 78px; translate: 0px -20px; white-space: nowrap;">The House of&nbsp;<br><i>Blooming Eventi</i></h1>
 <div style="width:120px;border-top:2px solid #C9B27C;translate:0 3px"></div>
-<p style="font-family:Zodiak, Georgia, serif;font-style:italic;font-size:34px;line-height:1.3;text-align:center;translate:0 20px">The Art of Extraordinary Celebrations.</p>
-<p style="font-size:22px;letter-spacing:8px;text-transform:uppercase;text-align:center;translate:0 20px">Italy · Monaco · France</p>
+<p style="font-family: Zodiak, Georgia, serif; font-style: italic; font-size: 34px; line-height: 1.3; text-align: center; translate: 0px 20px; white-space: nowrap;">The Art of Extraordinary Celebrations.</p>
+<p style="font-size: 22px; letter-spacing: 8px; text-transform: uppercase; text-align: center; translate: 0px 20px; white-space: nowrap;">Italy · Monaco · France</p>
 </div>
 </section>
 
-<section id="house">
+<section id="house" class="">
 <img class="bleed" src="a/52fa0f1062fdcc13455420ba92224b7e.jpg" alt="Bride in a lace dress seen from behind on a stone balcony over the lake" style="width:620px;box-sizing:border-box">
 <div class="roomy" style="width:1070px;display:flex;flex-direction:column;gap:38px">
-<div class="head"><p class="eyebrow"><span class="enum">02</span> · The House of Blooming Eventi</p><h2>A World of Distinction.<br><i>A Vision Without Compromise.</i></h2></div>
+<div class="head"><p class="eyebrow" style="white-space: nowrap;"><span class="enum">02</span> · The House of Blooming Eventi</p><h2 style="white-space: nowrap;">A World of Distinction.<br><i>A Vision Without Compromise.</i></h2></div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px">
 <div class="bodytext">
-<p class="txt" style="transform:translate(0, 50px);translate:0 20px">Founded in 2015, Blooming Eventi is an international planning and event design House creating distinctive private celebrations across Italy, Monaco and France.</p>
-<p class="txt" style="transform:translate(0, 50px);translate:0 20px">With more than 200 celebrations in our history, our work brings together international perspectives, cultural understanding and the demands of ambitious destination events.</p>
-<p class="txt" style="transform:translate(0, 50px);translate:0 20px">We unite full-service planning and production, an in-house Design Atelier and dedicated private concierge services under one creative and operational direction.</p>
+<p class="txt" style="transform: translate(0px, 50px); translate: 0px 20px; white-space: nowrap;">Founded in 2015, Blooming Eventi is an international planning and<br>event design House creating distinctive private celebrations across<br>Italy, Monaco and France.</p>
+<p class="txt" style="transform: translate(0px, 50px); translate: 0px 20px; white-space: nowrap;">With more than 200 celebrations in our history, our work brings<br>together international perspectives, cultural understanding and the<br>demands of ambitious destination events.</p>
+<p class="txt" style="transform: translate(0px, 50px); translate: 0px 20px; white-space: nowrap;">We unite full-service planning and production, an in-house Design<br>Atelier and dedicated private concierge services under one creative<br>and operational direction.</p>
 </div>
 <div class="bodytext">
-<p class="txt" style="transform:translate(0, 50px);translate:0 20px">Our approach is deliberately selective: each commission receives the time, expertise and personal attention needed to turn a singular vision into an exceptional experience.</p>
+<p class="txt" style="transform: translate(0px, 50px); translate: 0px 20px; white-space: nowrap;">Our approach is deliberately selective: each commission receives the<br>time, expertise and personal attention needed to turn a singular vision<br>into an exceptional experience.</p>
 
-<h3 style="margin-top:10px;transform:translate(0, 50px);translate:0 30px">Exclusivity by Design</h3>
-<p class="txt" style="transform:translate(0, 50px);translate:0 40px">To maintain the standards of our House, Blooming Eventi accepts a maximum of eight weddings per year. This allows us to dedicate meaningful time and focused attention to each commission.</p>
+<h3 style="margin-top: 10px; transform: translate(0px, 50px); translate: 0px 30px; white-space: nowrap;">Exclusivity by Design</h3>
+<p class="txt" style="transform: translate(0px, 50px); translate: 0px 40px; white-space: nowrap;">To maintain the standards of our House, Blooming Eventi accepts a<br>maximum of eight weddings per year. This allows us to dedicate<br>meaningful time and focused attention to each commission.</p>
 </div>
 </div>
 <div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:28px">
-<div class="stat" style="translate:0 131px"><p class="big">2015</p><p class="label" style="transform:translate(0, 8px)">Established</p></div>
-<div class="stat" style="translate:0 131px"><p class="big">200 +</p><p class="label" style="transform:translate(0, 8px)">Celebrations</p></div>
-<div class="stat" style="translate:0 131px"><p class="big">8</p><p class="label" style="transform:translate(0, 8px)">Maximum&nbsp;<br>weddings per year</p></div>
-<div class="stat" style="translate:0 131px"><p class="big">Italy</p><p class="label" style="transform:translate(0, 8px)">Monaco &amp; France</p></div>
+<div class="stat" style="translate:0 131px"><p class="big" style="white-space: nowrap;">2015</p><p class="label" style="transform: translate(0px, 8px); white-space: nowrap;">Established</p></div>
+<div class="stat" style="translate:0 131px"><p class="big" style="white-space: nowrap;">200 +</p><p class="label" style="transform: translate(0px, 8px); white-space: nowrap;">Celebrations</p></div>
+<div class="stat" style="translate:0 131px"><p class="big" style="white-space: nowrap;">8</p><p class="label" style="transform: translate(0px, 8px); white-space: nowrap;">Maximum&nbsp;<br>weddings per year</p></div>
+<div class="stat" style="translate:0 131px"><p class="big" style="white-space: nowrap;">Italy</p><p class="label" style="transform: translate(0px, 8px); white-space: nowrap;">Monaco &amp; France</p></div>
 </div>
 </div>
-<div class="foot half" style="width:1070px"><p>The House of Blooming Eventi</p><p class="pn"></p></div>
+<div class="foot half" style="width:1070px"><p style="white-space: nowrap;">The House of Blooming Eventi</p><p class="pn"></p></div>
 </section>
 
-<section id="press" style="padding:0;background:#1F1F1D">
-<video class="full" style="object-fit:cover" src="a/8b3150ae2bf068302c536b219e3d6e54.mp4" poster="a/fcee81204c3ce0dfea670e1932b6dd05.jpg" aria-label="Film with short moments from Blooming Eventi weddings: villas on the lake, music and fireworks" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><img class="vposter" src="a/fcee81204c3ce0dfea670e1932b6dd05.jpg" alt="" aria-hidden="true">
+<section id="press" style="padding:0;background:#1F1F1D" class="">
+<video class="full" style="object-fit:cover" src="a/8b3150ae2bf068302c536b219e3d6e54.mp4" poster="a/fcee81204c3ce0dfea670e1932b6dd05.jpg" aria-label="Film with short moments from Blooming Eventi weddings: villas on the lake, music and fireworks" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><img class="vposter" src="a/fcee81204c3ce0dfea670e1932b6dd05.jpg" alt="" aria-hidden="true">
 <div class="shade" style="top:780px;height:300px"></div>
 <div class="nostop" style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:rgba(31,31,29,0.02)"></div>
 <div class="presspanel">
 <div class="pl">
-<div class="head"><p class="eyebrow"><span class="enum">03</span> · Press &amp; recognition</p><h2>Celebrated by <i>Industry Leaders</i></h2></div>
-<p class="txt">A reflection of our dedication to exceptional celebrations, distinctive creativity and the art of thoughtful hospitality.</p>
+<div class="head"><p class="eyebrow" style="white-space: nowrap;"><span class="enum">03</span> · Press &amp; recognition</p><h2 style="white-space: nowrap;">Celebrated by <i><br>Industry<br>Leaders</i></h2></div>
+<p class="txt" style="white-space: nowrap;">A reflection of our dedication to exceptional celebrations,<br>distinctive creativity and the art of thoughtful hospitality.</p>
 </div>
 <div class="vr2"></div>
 <div class="prt">
-<div class="rowlab"><p class="label">Awards</p><div class="hr"></div></div>
+<div class="rowlab"><p class="label" style="white-space: nowrap;">Awards</p><div class="hr"></div></div>
 <div class="wreaths">
-<div class="wreath"><img src="a/b376fa3536b0944d41172e0e11985472.svg" alt="Laurel wreath" style="position:absolute;left:0;top:0;width:280px;height:280px"><p class="wz" style="position:absolute;left:0;top:2px;width:280px">Wezoree</p><div class="wt" style="position:absolute;left:30px;top:84px;width:220px;height:140px"><p class="w1">World’s Best Planners</p><p class="w2">2025</p></div></div>
-<div class="wreath"><img src="a/b376fa3536b0944d41172e0e11985472.svg" alt="Laurel wreath" style="position:absolute;left:0;top:0;width:280px;height:280px"><p class="wz" style="position:absolute;left:0;top:2px;width:280px">Wezoree</p><div class="wt" style="position:absolute;left:30px;top:84px;width:220px;height:140px"><p class="w1">Top <span style="color:#D9BE7C">20</span><br>Planners</p><p class="w3">Italy<br>2026</p></div></div>
-<div class="wreath"><img src="a/b376fa3536b0944d41172e0e11985472.svg" alt="Laurel wreath" style="position:absolute;left:0;top:0;width:280px;height:280px"><p class="wz" style="position:absolute;left:0;top:2px;width:280px">Wezoree</p><div class="wt" style="position:absolute;left:30px;top:84px;width:220px;height:140px"><p class="w1">Top <span style="color:#D9BE7C">5</span><br>Planners</p><p class="w3">Monaco<br>2026</p></div></div>
+<div class="wreath"><img src="a/b376fa3536b0944d41172e0e11985472.svg" alt="Laurel wreath" style="position:absolute;left:0;top:0;width:280px;height:280px"><p class="wz" style="position: absolute; left: 0px; top: 2px; width: 280px; white-space: nowrap;">Wezoree</p><div class="wt" style="position:absolute;left:30px;top:84px;width:220px;height:140px"><p class="w1" style="white-space: nowrap;">World’s Best<br>Planners</p><p class="w2" style="white-space: nowrap;">2025</p></div></div>
+<div class="wreath"><img src="a/b376fa3536b0944d41172e0e11985472.svg" alt="Laurel wreath" style="position:absolute;left:0;top:0;width:280px;height:280px"><p class="wz" style="position: absolute; left: 0px; top: 2px; width: 280px; white-space: nowrap;">Wezoree</p><div class="wt" style="position:absolute;left:30px;top:84px;width:220px;height:140px"><p class="w1" style="white-space: nowrap;">Top <span style="color:#D9BE7C">20</span><br>Planners</p><p class="w3" style="white-space: nowrap;">Italy<br>2026</p></div></div>
+<div class="wreath"><img src="a/b376fa3536b0944d41172e0e11985472.svg" alt="Laurel wreath" style="position:absolute;left:0;top:0;width:280px;height:280px"><p class="wz" style="position: absolute; left: 0px; top: 2px; width: 280px; white-space: nowrap;">Wezoree</p><div class="wt" style="position:absolute;left:30px;top:84px;width:220px;height:140px"><p class="w1" style="white-space: nowrap;">Top <span style="color:#D9BE7C">5</span><br>Planners</p><p class="w3" style="white-space: nowrap;">Monaco<br>2026</p></div></div>
 </div>
-<div class="rowlab"><p class="label" style="transform:translate(0, 13px)">As featured in</p><div class="hr" style="transform:translate(0, 13px)"></div></div>
+<div class="rowlab"><p class="label" style="transform: translate(0px, 13px); white-space: nowrap;">As featured in</p><div class="hr" style="transform:translate(0, 13px)"></div></div>
 <div class="logos"><img src="a/d64722821700b01c14a118931c279cce.png" alt="Wezoree" style="width:172px;height:35px;flex:0 0 auto"><div class="vr"></div><img src="a/cea18e1dba88eb69c150d244a600917e.png" alt="Brides" style="width:133px;height:35px;flex:0 0 auto"><div class="vr"></div><img src="a/6dccd20ba25f52593af42eabe3e1c207.png" alt="Vogue" style="width:124px;height:35px;flex:0 0 auto"><div class="vr"></div><img src="a/3f668ecfb05739951c800d7d621f0e5d.png" alt="Elle" style="width:83px;height:35px;flex:0 0 auto"><div class="vr"></div><img src="a/98e8dd7c09c9ed14d2923db7272bf016.png" alt="The Wed" style="width:185px;height:30px;flex:0 0 auto"></div>
 </div>
 </div>
-<div class="foot light"><p>The House of Blooming Eventi</p><p class="pn"></p></div>
+<div class="foot light"><p style="white-space: nowrap;">The House of Blooming Eventi</p><p class="pn"></p></div>
 </section>
 
-<section id="founder">
+<section id="founder" class="">
 <img class="bleed" src="a/de9bea30f6d2c0bb1264bd9db2fc814d.jpg" alt="Portrait of Mariane Vitoria, founder of Blooming Eventi" style="width:740px;box-sizing:border-box">
 <div style="width:930px;display:flex;flex-direction:column;gap:32px">
-<div class="head"><p class="eyebrow"><span class="enum">04</span> · A note from the founder</p><h2>A Personal Vision.<br><i>An Extraordinary Experience.</i></h2></div>
+<div class="head"><p class="eyebrow" style="white-space: nowrap;"><span class="enum">04</span> · A note from the founder</p><h2 style="white-space: nowrap;">A Personal Vision.<br><i>An Extraordinary Experience.</i></h2></div>
 <div class="bodytext">
-<p class="txt" style="translate:0 50px">I have always believed that the most extraordinary celebrations are not simply the most beautiful, but those that make people feel something truly unforgettable.</p>
-<p class="txt" style="translate:0 50px">To me, creating an exceptional private event goes far beyond bringing together remarkable destinations, beautiful design and memorable experiences. It begins with understanding the people behind the occasion, their values, their stories and the moments they wish to share with those who matter most.</p>
-<p class="txt" style="translate:0 50px">Since founding Blooming Eventi in 2015, I have had the privilege of bringing to life celebrations shaped by different cultures, traditions and personal visions. Each experience has strengthened my belief that true luxury lies in the details that feel effortless, the care that often goes unseen and the freedom to be fully present in every moment.</p>
-<p class="txt" style="translate:0 50px">My vision for Blooming has always been to create a House where creativity, personal attention and exceptional hospitality come together. A place where every celebration is approached with intention, discretion and a commitment to creating something genuinely individual.</p>
-<p class="txt" style="translate:0 50px">It would be my pleasure to welcome you into the world of Blooming Eventi.</p>
+<p class="txt" style="translate: 0px 50px; white-space: nowrap;">I have always believed that the most extraordinary celebrations are not simply the most beautiful, but those that make people feel<br>something truly unforgettable.</p>
+<p class="txt" style="translate: 0px 50px; white-space: nowrap;">To me, creating an exceptional private event goes far beyond bringing together remarkable destinations, beautiful design and<br>memorable experiences. It begins with understanding the people behind the occasion, their values, their stories and the moments<br>they wish to share with those who matter most.</p>
+<p class="txt" style="translate: 0px 50px; white-space: nowrap;">Since founding Blooming Eventi in 2015, I have had the privilege of bringing to life celebrations shaped by different cultures,<br>traditions and personal visions. Each experience has strengthened my belief that true luxury lies in the details that feel effortless, the<br>care that often goes unseen and the freedom to be fully present in every moment.</p>
+<p class="txt" style="translate: 0px 50px; white-space: nowrap;">My vision for Blooming has always been to create a House where creativity, personal attention and exceptional hospitality come<br>together. A place where every celebration is approached with intention, discretion and a commitment to creating something<br>genuinely individual.</p>
+<p class="txt" style="translate: 0px 50px; white-space: nowrap;">It would be my pleasure to welcome you into the world of Blooming Eventi.</p>
 </div>
-<div style="display:flex;flex-direction:column;gap:4px"><p class="txt" style="translate:0 52px">Warmly,</p><p class="quote" style="font-size:32px;translate:0 80px">Mariane Vitoria</p><p class="label" style="font-size:14px;translate:0 80px">Founder &amp; Creative Director, Blooming Eventi</p></div>
+<div style="display:flex;flex-direction:column;gap:4px"><p class="txt" style="translate: 0px 52px; white-space: nowrap;">Warmly,</p><p class="quote" style="font-size: 32px; translate: 0px 80px; white-space: nowrap;">Mariane Vitoria</p><p class="label" style="font-size: 14px; translate: 0px 80px; white-space: nowrap;">Founder &amp; Creative Director, Blooming Eventi</p></div>
 </div>
-<div class="foot half" style="width:930px"><p>The House of Blooming Eventi</p><p class="pn"></p></div>
+<div class="foot half" style="width:930px"><p style="white-space: nowrap;">The House of Blooming Eventi</p><p class="pn"></p></div>
 </section>
 
-<section id="celebrations">
+<section id="celebrations" class="">
 <div style="width:910px;display:flex;flex-direction:column;gap:32px">
-<div class="head"><p class="eyebrow"><span class="enum">05</span> · Our celebrations &amp; cultural expertise</p><h2>Different Cultures.<br><i>Extraordinary Celebrations.</i></h2></div>
+<div class="head"><p class="eyebrow" style="white-space: nowrap;"><span class="enum">05</span> · Our celebrations &amp; cultural expertise</p><h2 style="white-space: nowrap;">Different Cultures.<br><i>Extraordinary Celebrations.</i></h2></div>
 <div class="bodytext">
-<p class="txt" style="translate:0 20px">Every celebration is a reflection of the people, cultures and traditions that shape it.</p>
-<p class="txt" style="translate:0 20px">At Blooming Eventi, we specialize in sophisticated international, multicultural and multi-day celebrations, bringing together cultural understanding, creative vision and exceptional hospitality.</p>
-<p class="txt" style="translate:0 20px">From elaborate Indian wedding festivities and meaningful Persian ceremonies to vibrant Middle Eastern celebrations and elegant international gatherings, our experience allows us to honour diverse traditions while creating something entirely individual.</p>
-<p class="txt" style="translate:0 20px">Whether celebrating one heritage or bringing several cultural worlds together, we believe every tradition deserves to be understood, respected and beautifully represented.</p>
+<p class="txt" style="translate: 0px 20px; white-space: nowrap;">Every celebration is a reflection of the people, cultures and traditions that shape it.</p>
+<p class="txt" style="translate: 0px 20px; white-space: nowrap;">At Blooming Eventi, we specialize in sophisticated international, multicultural and multi-day celebrations, bringing together<br>cultural understanding, creative vision and exceptional hospitality.</p>
+<p class="txt" style="translate: 0px 20px; white-space: nowrap;">From elaborate Indian wedding festivities and meaningful Persian ceremonies to vibrant Middle Eastern celebrations and elegant<br>international gatherings, our experience allows us to honour diverse traditions while creating something entirely individual.</p>
+<p class="txt" style="translate: 0px 20px; white-space: nowrap;">Whether celebrating one heritage or bringing several cultural worlds together, we believe every tradition deserves to be<br>understood, respected and beautifully represented.</p>
 </div>
 <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px">
-<div class="svc" style="transform:translate(0, 50px)"><h3>Indian &amp; South Asian Celebrations</h3><p class="cap">Mehndi, Haldi, Sangeet, Baraat, ceremonial traditions and multi-day festivities.</p></div>
-<div class="svc" style="transform:translate(0, 50px)"><h3>Persian Celebrations</h3><p class="cap">Sofreh Aghd, family customs and contemporary interpretations of Persian heritage.</p></div>
-<div class="svc" style="translate:0 77px"><h3>Middle Eastern Celebrations</h3><p class="cap">Lebanese, Arab and wider Middle Eastern traditions, including Zaffa processions where relevant.</p></div>
-<div class="svc" style="translate:0 77px"><h3>International &amp; Intercultural Celebrations</h3><p class="cap">European, American and cross-cultural gatherings shaped by individual identities and shared traditions.</p></div>
+<div class="svc" style="transform:translate(0, 50px)"><h3 style="white-space: nowrap;">Indian &amp; South Asian Celebrations</h3><p class="cap" style="white-space: nowrap;">Mehndi, Haldi, Sangeet, Baraat, ceremonial traditions and<br>multi-day festivities.</p></div>
+<div class="svc" style="transform:translate(0, 50px)"><h3 style="white-space: nowrap;">Persian Celebrations</h3><p class="cap" style="white-space: nowrap;">Sofreh Aghd, family customs and contemporary<br>interpretations of Persian heritage.</p></div>
+<div class="svc" style="translate:0 77px"><h3 style="white-space: nowrap;">Middle Eastern Celebrations</h3><p class="cap" style="white-space: nowrap;">Lebanese, Arab and wider Middle Eastern traditions,<br>including Zaffa processions where relevant.</p></div>
+<div class="svc" style="translate:0 77px"><h3 style="white-space: nowrap;">International &amp; Intercultural<br>Celebrations</h3><p class="cap" style="white-space: nowrap;">European, American and cross-cultural gatherings shaped<br>by individual identities and shared traditions.</p></div>
 </div>
 </div>
-<div class="foot half" style="width:910px" id="e4-1wx9hz8"><p>The House of Blooming Eventi</p><p class="pn"></p></div>
+<div class="foot half" style="width:910px" id="e4-1wx9hz8"><p style="white-space: nowrap;">The House of Blooming Eventi</p><p class="pn"></p></div>
 <img class="bleed" src="a/0d9a1a6101bf1c1b21a8c6601ddcaa22.webp" alt="Bride and groom on a terrace above the sea" style="top:0;width:770px;height:1080px;box-sizing:border-box" id="208a6efe">
 </section>
 
-<section id="difference">
+<section id="difference" class="">
 <div style="display:grid;grid-template-columns:560px minmax(0,1fr);gap:64px">
-<div class="head"><p class="eyebrow"><span class="enum">06</span> · The Blooming difference</p><h2>One House. <i>Every Dimension of Your Celebration.</i></h2></div>
+<div class="head"><p class="eyebrow" style="white-space: nowrap;"><span class="enum">06</span> · The Blooming difference</p><h2 style="white-space: nowrap;">One House. <i>Every<br>Dimension of Your<br>Celebration.</i></h2></div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;padding-top:14px">
-<div class="bodytext"><p class="txt" style="translate:0 26px">A complex destination celebration brings together different people, places, traditions and expectations. The experience may span several days, each with its own purpose and atmosphere.</p>
-<p class="txt" style="translate:0 26px">This integrated approach gives our clients a coherent creative direction, aligned professional teams and one coordinated planning structure, rather than a collection of disconnected services.</p>
+<div class="bodytext"><p class="txt" style="translate: 0px 26px; white-space: nowrap;">A complex destination celebration brings together different people,<br>places, traditions and expectations. The experience may span several<br>days, each with its own purpose and atmosphere.</p>
+<p class="txt" style="translate: 0px 26px; white-space: nowrap;">This integrated approach gives our clients a coherent creative<br>direction, aligned professional teams and one coordinated planning<br>structure, rather than a collection of disconnected services.</p>
 </div>
-<div class="bodytext"><p class="txt" style="translate:0 26px">At Blooming Eventi, planning, event production, the in-house Design Atelier and private concierge services are developed as connected parts of one project. The creative vision informs the logistics; the guest experience informs the programme; every event is considered in relation to the whole.</p>
+<div class="bodytext"><p class="txt" style="translate: 0px 26px; white-space: nowrap;">At Blooming Eventi, planning, event production, the in-house Design<br>Atelier and private concierge services are developed as connected<br>parts of one project. The creative vision informs the logistics; the guest<br>experience informs the programme; every event is considered in<br>relation to the whole.</p>
 </div>
 </div>
 </div>
-<img src="a/d338d3c735913f98b8502fcbfde05b23_5032.jpg" alt="Historic villa on the lake with guests and tables on the waterfront terrace" style="position:absolute;left:128px;width:1664px;object-fit:cover;top:385px;height:262px;box-sizing:border-box" >
-<div style="position:absolute;left:128px;top:696px;width:392px;height:88px;box-sizing:border-box;border:1px solid #D8D1C8;padding:12px 24px;display:flex;flex-direction:column;align-items:center;gap:4px"><p class="n" style="font-size:15px;letter-spacing:4px;line-height:1.3;color:#A08B58">01</p><h3>Planning</h3></div>
-<div style="position:absolute;left:552px;top:696px;width:392px;height:88px;box-sizing:border-box;border:1px solid #D8D1C8;padding:12px 24px;display:flex;flex-direction:column;align-items:center;gap:4px"><p class="n" style="font-size:15px;letter-spacing:4px;line-height:1.3;color:#A08B58">02</p><h3>Design</h3></div>
-<div style="position:absolute;left:976px;top:696px;width:392px;height:88px;box-sizing:border-box;border:1px solid #D8D1C8;padding:12px 24px;display:flex;flex-direction:column;align-items:center;gap:4px"><p class="n" style="font-size:15px;letter-spacing:4px;line-height:1.3;color:#A08B58">03</p><h3>Production</h3></div>
-<div style="position:absolute;left:1400px;top:696px;width:392px;height:88px;box-sizing:border-box;border:1px solid #D8D1C8;padding:12px 24px;display:flex;flex-direction:column;align-items:center;gap:4px"><p class="n" style="font-size:15px;letter-spacing:4px;line-height:1.3;color:#A08B58">04</p><h3>Concierge</h3></div>
+<img src="a/d338d3c735913f98b8502fcbfde05b23_5032.jpg" alt="Historic villa on the lake with guests and tables on the waterfront terrace" style="position:absolute;left:128px;width:1664px;object-fit:cover;top:385px;height:262px;box-sizing:border-box">
+<div style="position:absolute;left:128px;top:696px;width:392px;height:88px;box-sizing:border-box;border:1px solid #D8D1C8;padding:12px 24px;display:flex;flex-direction:column;align-items:center;gap:4px"><p class="n" style="font-size: 15px; letter-spacing: 4px; line-height: 1.3; color: rgb(160, 139, 88); white-space: nowrap;">01</p><h3 style="white-space: nowrap;">Planning</h3></div>
+<div style="position:absolute;left:552px;top:696px;width:392px;height:88px;box-sizing:border-box;border:1px solid #D8D1C8;padding:12px 24px;display:flex;flex-direction:column;align-items:center;gap:4px"><p class="n" style="font-size: 15px; letter-spacing: 4px; line-height: 1.3; color: rgb(160, 139, 88); white-space: nowrap;">02</p><h3 style="white-space: nowrap;">Design</h3></div>
+<div style="position:absolute;left:976px;top:696px;width:392px;height:88px;box-sizing:border-box;border:1px solid #D8D1C8;padding:12px 24px;display:flex;flex-direction:column;align-items:center;gap:4px"><p class="n" style="font-size: 15px; letter-spacing: 4px; line-height: 1.3; color: rgb(160, 139, 88); white-space: nowrap;">03</p><h3 style="white-space: nowrap;">Production</h3></div>
+<div style="position:absolute;left:1400px;top:696px;width:392px;height:88px;box-sizing:border-box;border:1px solid #D8D1C8;padding:12px 24px;display:flex;flex-direction:column;align-items:center;gap:4px"><p class="n" style="font-size: 15px; letter-spacing: 4px; line-height: 1.3; color: rgb(160, 139, 88); white-space: nowrap;">04</p><h3 style="white-space: nowrap;">Concierge</h3></div>
 <div class="ln" style="position:absolute;left:324px;top:784px;width:1px;height:20px;background:#B79A5B"></div>
 <div class="ln" style="position:absolute;left:748px;top:784px;width:1px;height:20px;background:#B79A5B"></div>
 <div class="ln" style="position:absolute;left:1172px;top:784px;width:1px;height:20px;background:#B79A5B"></div>
 <div class="ln" style="position:absolute;left:1596px;top:784px;width:1px;height:20px;background:#B79A5B"></div>
 <div class="ln" style="position:absolute;left:324px;top:804px;width:1272px;height:1px;background:#B79A5B"></div>
 <div class="ln" style="position:absolute;left:960px;top:804px;width:1px;height:22px;background:#B79A5B"></div>
-<div style="position:absolute;left:460px;top:826px;width:1000px;background:#F7F3EE;box-sizing:border-box;padding:16px 32px;display:flex;flex-direction:column;align-items:center;gap:4px"><p class="label" style="text-align:center">One integrated direction</p><p class="quote" style="text-align:center;font-size:25px">Different occasions. Distinct traditions. One considered experience.</p></div>
-<div class="foot"><p>The House of Blooming Eventi</p><p class="pn"></p></div>
+<div style="position:absolute;left:460px;top:826px;width:1000px;background:#F7F3EE;box-sizing:border-box;padding:16px 32px;display:flex;flex-direction:column;align-items:center;gap:4px"><p class="label" style="text-align: center; white-space: nowrap;">One integrated direction</p><p class="quote" style="text-align: center; font-size: 25px; white-space: nowrap;">Different occasions. Distinct traditions. One considered experience.</p></div>
+<div class="foot"><p style="white-space: nowrap;">The House of Blooming Eventi</p><p class="pn"></p></div>
 </section>
 
-<section id="journey" style="gap:28px">
+<section id="journey" style="gap:28px" class="">
 <div style="display:grid;grid-template-columns:minmax(0,1fr) 660px;gap:64px">
-<div class="head"><p class="eyebrow"><span class="enum">07</span> · Beyond the celebration</p><h2>Beyond the Celebration.<br><i>An Entire Experience.</i></h2></div>
-<p class="txt" style="padding-top:72px">For a destination celebration, hospitality begins before guests arrive and continues after the final event. We plan the practical journey with the same attention we give to the celebration itself.</p>
+<div class="head"><p class="eyebrow" style="white-space: nowrap;"><span class="enum">07</span> · Beyond the celebration</p><h2 style="white-space: nowrap;">Beyond the Celebration.<br><i>An Entire Experience.</i></h2></div>
+<p class="txt" style="padding-top: 72px; white-space: nowrap;">For a destination celebration, hospitality begins before guests arrive and continues after<br>the final event. We plan the practical journey with the same attention we give to the<br>celebration itself.</p>
 </div>
-<h3 style="translate:0 33px">A Guest Journey, Thoughtfully Coordinated</h3>
+<h3 style="translate: 0px 33px; white-space: nowrap;">A Guest Journey, Thoughtfully Coordinated</h3>
 <div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:32px">
-<div class="cell pic"><video class="" style="width:392px;height:250px;object-fit:cover;transform:translate(0, 33px)" src="a/949e498049f38cd71d7124655169c3ce.mp4" poster="a/428de8b4c80c9f6106c1fab32a253b36.jpg" aria-label="Villa on an Italian lake, then the couple on a motorboat" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><p class="n" style="font-size:15px;letter-spacing:4px;color:#A08B58;transform:translate(0, 33px)">01</p><h3 style="transform:translate(0, 33px)">Before Arrival</h3><p class="cap" style="font-size:14px;transform:translate(0, 33px)">A clear point of contact for agreed guest questions; accommodation choices and rooming lists; arrival information; transfer planning; dietary, family and accessibility requirements gathered where appropriate.</p></div>
-<div class="cell pic"><video class="" style="width:392px;height:250px;object-fit:cover;transform:translate(0, 33px)" src="a/4260096db30a47f3bae0b9a63da3eb57.mp4" poster="a/04f195f87f457cf9321eac8d059ba4db.jpg" aria-label="Two guests wave from the lake shore, then the couple waves from a boat" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><p class="n" style="font-size:15px;letter-spacing:4px;color:#A08B58;transform:translate(0, 33px)">02</p><h3 style="transform:translate(0, 33px)">A Considered Welcome</h3><p class="cap" style="font-size:14px;transform:translate(0, 33px)">Coordinated arrival windows and drivers; check-in information; welcome itineraries, amenities and local recommendations.</p></div>
-<div class="cell pic"><video class="" style="width:392px;height:250px;object-fit:cover;transform:translate(0, 33px)" src="a/088d1aa5abb8c42875509e2a90a32971.mp4" poster="a/5deb187fad7d02999166a6f859ffb79e.jpg" aria-label="Live band during dinner by the lake, then the three singers up close" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><p class="n" style="font-size:15px;letter-spacing:4px;color:#A08B58;transform:translate(0, 33px)">03</p><h3 style="transform:translate(0, 33px)">Across the Celebrations</h3><p class="cap" style="font-size:14px;transform:translate(0, 33px)">Event-by-event itineraries, coordinated transport, guest communications and assistance with agreed individual requests.</p></div>
-<div class="cell pic"><video class="" style="width:392px;height:250px;object-fit:cover;transform:translate(0, 33px)" src="a/86844397b51e0a462474e96991dbe862.mp4" poster="a/4bd7d85a907a1fd8217b2d19d64a4d81.jpg" aria-label="Fireworks over the villa on the lake, then the couple watching them" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><p class="n" style="font-size:15px;letter-spacing:4px;color:#A08B58;transform:translate(0, 33px)">04</p><h3 style="transform:translate(0, 33px)">Beyond the Events</h3><p class="cap" style="font-size:14px;transform:translate(0, 33px)">Curated dining and destination experiences, departure logistics and support through the end of the agreed concierge period.</p></div>
+<div class="cell pic"><video class="" style="width:392px;height:250px;object-fit:cover;transform:translate(0, 33px)" src="a/949e498049f38cd71d7124655169c3ce.mp4" poster="a/428de8b4c80c9f6106c1fab32a253b36.jpg" aria-label="Villa on an Italian lake, then the couple on a motorboat" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><p class="n" style="font-size: 15px; letter-spacing: 4px; color: rgb(160, 139, 88); transform: translate(0px, 33px); white-space: nowrap;">01</p><h3 style="transform: translate(0px, 33px); white-space: nowrap;">Before Arrival</h3><p class="cap" style="font-size: 14px; transform: translate(0px, 33px); white-space: nowrap;">A clear point of contact for agreed guest questions;<br>accommodation choices and rooming lists; arrival information;<br>transfer planning; dietary, family and accessibility requirements<br>gathered where appropriate.</p></div>
+<div class="cell pic"><video class="" style="width:392px;height:250px;object-fit:cover;transform:translate(0, 33px)" src="a/4260096db30a47f3bae0b9a63da3eb57.mp4" poster="a/04f195f87f457cf9321eac8d059ba4db.jpg" aria-label="Two guests wave from the lake shore, then the couple waves from a boat" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><p class="n" style="font-size: 15px; letter-spacing: 4px; color: rgb(160, 139, 88); transform: translate(0px, 33px); white-space: nowrap;">02</p><h3 style="transform: translate(0px, 33px); white-space: nowrap;">A Considered Welcome</h3><p class="cap" style="font-size: 14px; transform: translate(0px, 33px); white-space: nowrap;">Coordinated arrival windows and drivers; check-in information;<br>welcome itineraries, amenities and local recommendations.</p></div>
+<div class="cell pic"><video class="" style="width:392px;height:250px;object-fit:cover;transform:translate(0, 33px)" src="a/088d1aa5abb8c42875509e2a90a32971.mp4" poster="a/5deb187fad7d02999166a6f859ffb79e.jpg" aria-label="Live band during dinner by the lake, then the three singers up close" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><p class="n" style="font-size: 15px; letter-spacing: 4px; color: rgb(160, 139, 88); transform: translate(0px, 33px); white-space: nowrap;">03</p><h3 style="transform: translate(0px, 33px); white-space: nowrap;">Across the Celebrations</h3><p class="cap" style="font-size: 14px; transform: translate(0px, 33px); white-space: nowrap;">Event-by-event itineraries, coordinated transport,<br>guest communications and assistance with agreed<br>individual requests.</p></div>
+<div class="cell pic"><video class="" style="width:392px;height:250px;object-fit:cover;transform:translate(0, 33px)" src="a/86844397b51e0a462474e96991dbe862.mp4" poster="a/4bd7d85a907a1fd8217b2d19d64a4d81.jpg" aria-label="Fireworks over the villa on the lake, then the couple watching them" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><p class="n" style="font-size: 15px; letter-spacing: 4px; color: rgb(160, 139, 88); transform: translate(0px, 33px); white-space: nowrap;">04</p><h3 style="transform: translate(0px, 33px); white-space: nowrap;">Beyond the Events</h3><p class="cap" style="font-size: 14px; transform: translate(0px, 33px); white-space: nowrap;">Curated dining and destination experiences, departure logistics<br>and support through the end of the agreed concierge period.</p></div>
 </div>
-<p class="quote" style="translate:0 48px">The result is a guest experience that feels intuitive to the people attending, supported by meticulous planning behind the scenes.</p>
-<div class="foot"><p>The House of Blooming Eventi</p><p class="pn"></p></div>
+<p class="quote" style="translate: 0px 48px; white-space: nowrap;">The result is a guest experience that feels intuitive to the people attending, supported by meticulous planning behind the scenes.</p>
+<div class="foot"><p style="white-space: nowrap;">The House of Blooming Eventi</p><p class="pn"></p></div>
 </section>
 
-<section id="planning">
+<section id="planning" class="">
 <img class="bleed" src="a/e657387060621fc4204508f73a4e7acb.jpg" alt="Singers on a white monogram dance floor at a night dinner, with DJ stage, sound and lighting" style="width:460px;box-sizing:border-box">
 <div style="width:1240px;display:flex;flex-direction:column;gap:24px">
-<div class="head"><p class="eyebrow"><span class="enum">08</span> · Full-service planning &amp; production</p><h2>Every Detail Considered.<br><i>Every Moment Beautifully Orchestrated.</i></h2></div>
+<div class="head"><p class="eyebrow" style="white-space: nowrap;"><span class="enum">08</span> · Full-service planning &amp; production</p><h2 style="white-space: nowrap;">Every Detail Considered.<br><i>Every Moment Beautifully Orchestrated.</i></h2></div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px">
-<p class="cap sm">Behind an exceptional celebration is a disciplined production. We translate a creative ambition into a workable plan, with agreed budgets, documented decisions, coordinated suppliers and a schedule the entire team can execute.</p>
-<p class="cap sm">Our role extends from destination and venue selection to supplier oversight, technical planning, guest logistics and on-site event direction. Multi-day and multicultural programmes are treated as interdependent productions, with clearly mapped transitions between spaces, events and teams.</p>
+<p class="cap sm" style="white-space: nowrap;">Behind an exceptional celebration is a disciplined production. We translate a<br>creative ambition into a workable plan, with agreed budgets, documented decisions,<br>coordinated suppliers and a schedule the entire team can execute.</p>
+<p class="cap sm" style="white-space: nowrap;">Our role extends from destination and venue selection to supplier oversight,<br>technical planning, guest logistics and on-site event direction. Multi-day and<br>multicultural programmes are treated as interdependent productions, with clearly<br>mapped transitions between spaces, events and teams.</p>
 </div>
-<p class="label" style="font-size:16px">Our Full-Service Planning Expertise</p>
+<p class="label" style="font-size: 16px; white-space: nowrap;">Our Full-Service Planning Expertise</p>
 <div class="grid six" style="gap:22px 32px">
-<div class="svc"><h3>Destination &amp; Venue Selection</h3><p class="cap">Research and curated recommendations, site visits, feasibility checks, venue negotiations and practical suitability assessments.</p></div>
-<div class="svc"><h3>Financial Planning &amp; Oversight</h3><p class="cap">A working budget with allocations; quotation comparison; expense and payment tracking; visibility over proposed changes and client approvals.</p></div>
-<div class="svc"><h3>Supplier Curation &amp; Management</h3><p class="cap">Selection and briefing of suppliers, review and coordination of proposals, commercial discussions and contract schedules.</p></div>
-<div class="svc"><h3>Multi-Day Event Planning</h3><p class="cap">Planning of ceremonies, welcome celebrations, receptions and farewell events with one integrated schedule and distinct event needs.</p></div>
-<div class="svc"><h3>Production &amp; Risk Planning</h3><p class="cap">Timelines, technical and venue requirements, supplier dependencies, alternative arrangements and contingency planning for foreseeable risks.</p></div>
-<div class="svc"><h3>On-Site Event Direction</h3><p class="cap">Leadership of the agreed on-site programme, rehearsals, supplier briefings, schedule control and operational issue coordination.</p></div>
+<div class="svc"><h3 style="white-space: nowrap;">Destination &amp; Venue Selection</h3><p class="cap" style="white-space: nowrap;">Research and curated recommendations, site visits,<br>feasibility checks, venue negotiations and practical<br>suitability assessments.</p></div>
+<div class="svc"><h3 style="white-space: nowrap;">Financial Planning &amp; Oversight</h3><p class="cap" style="white-space: nowrap;">A working budget with allocations; quotation<br>comparison; expense and payment tracking; visibility<br>over proposed changes and client approvals.</p></div>
+<div class="svc"><h3 style="white-space: nowrap;">Supplier Curation &amp; Management</h3><p class="cap" style="white-space: nowrap;">Selection and briefing of suppliers, review and<br>coordination of proposals, commercial discussions and<br>contract schedules.</p></div>
+<div class="svc"><h3 style="white-space: nowrap;">Multi-Day Event Planning</h3><p class="cap" style="white-space: nowrap;">Planning of ceremonies, welcome celebrations,<br>receptions and farewell events with one integrated<br>schedule and distinct event needs.</p></div>
+<div class="svc"><h3 style="white-space: nowrap;">Production &amp; Risk Planning</h3><p class="cap" style="white-space: nowrap;">Timelines, technical and venue requirements, supplier<br>dependencies, alternative arrangements and<br>contingency planning for foreseeable risks.</p></div>
+<div class="svc"><h3 style="white-space: nowrap;">On-Site Event Direction</h3><p class="cap" style="white-space: nowrap;">Leadership of the agreed on-site programme,<br>rehearsals, supplier briefings, schedule control and<br>operational issue coordination.</p></div>
 </div>
-<div class="panel" style="display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;padding:16px 28px"><h3>How We Protect Clarity</h3><p class="cap">Key financial and production decisions are brought to the client for approval through agreed checkpoints. We coordinate budgets and recommendations; the client retains final approval of spending and contractual commitments unless otherwise agreed in writing.</p></div>
+<div class="panel" style="display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;padding:16px 28px"><h3 style="white-space: nowrap;">How We<br>Protect Clarity</h3><p class="cap" style="white-space: nowrap;">Key financial and production decisions are brought to the client for approval through agreed checkpoints. We coordinate budgets<br>and recommendations; the client retains final approval of spending and contractual commitments unless otherwise agreed<br>in writing.</p></div>
 </div>
-<div class="foot half" style="width:1240px"><p>The House of Blooming Eventi</p><p class="pn"></p></div>
+<div class="foot half" style="width:1240px"><p style="white-space: nowrap;">The House of Blooming Eventi</p><p class="pn"></p></div>
 </section>
 
 <section id="atelier" class="chapter">
-<img src="a/770eb9311fb1d9b2f0482f0ad4cf1993_61a9.jpg" alt="White ceremony aisle between stone urns full of roses and orchids, with Rome in the distance"  style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;filter:saturate(0.9)">
+<img src="a/770eb9311fb1d9b2f0482f0ad4cf1993_61a9.jpg" alt="White ceremony aisle between stone urns full of roses and orchids, with Rome in the distance" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;filter:saturate(0.9)">
 <div class="shade" style="background:linear-gradient(to top, rgba(31,31,29,0.94) 0%, rgba(31,31,29,0.74) 52%, rgba(31,31,29,0) 100%);top:582px;height:498px;box-sizing:border-box" id="e2-6osdyn"></div>
 <div class="ctext" style="width:1664px;gap:24px;bottom:92px" id="e3-6osdyn">
-<p class="num" style="translate:0 -55px">09 · The Blooming Design Atelier</p>
-<h2 style="line-height:1.15;font-size:52px;font-style:normal;text-transform:none;translate:0 -55px">Where Imagination <i>Finds Its Form.</i></h2>
+<p class="num" style="translate: 0px -55px; white-space: nowrap;">09 · The Blooming Design Atelier</p>
+<h2 style="line-height: 1.15; font-size: 52px; font-style: normal; text-transform: none; translate: 0px -55px; white-space: nowrap;">Where Imagination <i>Finds Its Form.</i></h2>
 <div class="line" style="translate:0 -55px"></div>
 <div class="atxt" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px;padding-top:12px">
-<p style="transform:translate(0, -55px)">Exceptional design begins with understanding the story, cultural influences and emotions behind a celebration.</p>
-<p style="transform:translate(0, -55px)">Within our in-house Design Atelier, we translate this understanding into a complete creative vision, drawing inspiration from architecture, interiors, fashion and the arts.</p>
-<p style="transform:translate(0, -55px)">From bespoke visual identities to thoughtfully designed environments, every element is developed as part of one cohesive artistic direction, brought to life through detailed concepts, spatial studies and immersive 3D visualizations.</p>
+<p style="transform: translate(0px, -55px); white-space: nowrap;">Exceptional design begins with understanding the story, cultural<br>influences and emotions behind a celebration.</p>
+<p style="transform: translate(0px, -55px); white-space: nowrap;">Within our in-house Design Atelier, we translate this understanding into a<br>complete creative vision, drawing inspiration from architecture, interiors,<br>fashion and the arts.</p>
+<p style="transform: translate(0px, -55px); white-space: nowrap;">From bespoke visual identities to thoughtfully designed environments,<br>every element is developed as part of one cohesive artistic direction,<br>brought to life through detailed concepts, spatial studies and immersive<br>3D visualizations.</p>
 </div>
 </div>
 <div id="9e19bb6f" style="box-sizing:border-box; position:absolute; bottom:64px; left:128px; width:1664px; display:flex; flex-direction:row; justify-content:space-between; opacity:1">
-    <p style="flex:0 1 auto; box-sizing:border-box; min-width:min-content; font-family:Switzer, Arial, sans-serif; font-size:16px; font-weight:300; line-height:1.65; letter-spacing:4px; text-transform:uppercase; color:#e9e3da">The House of Blooming Eventi</p>
-    <p style="flex:0 1 auto; box-sizing:border-box; min-width:min-content; font-family:Switzer, Arial, sans-serif; font-size:16px; font-weight:300; line-height:1.65; letter-spacing:4px; text-transform:uppercase; color:#e9e3da">09</p>
+    <p style="flex: 0 1 auto; box-sizing: border-box; min-width: min-content; font-family: Switzer, Arial, sans-serif; font-size: 16px; font-weight: 300; line-height: 1.65; letter-spacing: 4px; text-transform: uppercase; color: rgb(233, 227, 218); white-space: nowrap;">The House of Blooming Eventi</p>
+    <p style="flex: 0 1 auto; box-sizing: border-box; min-width: min-content; font-family: Switzer, Arial, sans-serif; font-size: 16px; font-weight: 300; line-height: 1.65; letter-spacing: 4px; text-transform: uppercase; color: rgb(233, 227, 218); white-space: nowrap;">09</p>
     <div style="box-sizing:border-box; position:absolute; top:0; left:0; width:1664px; height:1px; display:block; border-top:1px solid #fbfaf859; translate:0 -22px">
     </div>
   </div>
 </section>
 
-<section id="creative" style="gap:28px">
-<div class="head"><p class="eyebrow"><span class="enum">10</span> · The creative experience</p><h2>From Concept <i>to Creation.</i></h2></div>
+<section id="creative" style="gap:28px" class="">
+<div class="head"><p class="eyebrow" style="white-space: nowrap;"><span class="enum">10</span> · The creative experience</p><h2 style="white-space: nowrap;">From Concept <i>to Creation.</i></h2></div>
 <div class="grid six" style="gap:24px 32px">
-<div class="cell pic" style="gap:8px"><img src="a/a17dc740f12d842c2b388cd4d4449a6d_4f06.jpg" alt="Moodboard with garden ceremony, flowers and linen tables"  style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 20px)"><h3 style="margin-top:4px;transform:translate(0, 20px)">Creative Concept &amp; Art Direction</h3><p class="cap" style="transform:translate(0, 20px)">Moodboards, materials, palettes and artistic direction.</p></div>
-<div class="cell pic" style="gap:8px"><img src="a/3e6005eb642aed8d4a8830e084890150_084e.jpg" alt="Invitation with crest, blush envelope and wax seal"  style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 20px)"><h3 style="margin-top:4px;transform:translate(0, 20px)">Visual Identity &amp; Stationery</h3><p class="cap" style="transform:translate(0, 20px)">Monograms, invitation suites, signage and bespoke graphic design concepts.</p></div>
-<div class="cell pic" style="gap:8px"><img src="a/6188faf08e54c860f25eefda39d0e355.webp" alt="Floor plan of a wedding dinner with tables and dance floor" style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 20px)"><h3 style="margin-top:4px;transform:translate(0, 20px)">Spatial Design</h3><p class="cap" style="transform:translate(0, 20px)">Floor plans, guest flow and architectural integration.</p></div>
-<div class="cell pic" style="gap:8px"><img src="a/3b1fd711de3b8bb8fd274b9634637abb_9989.jpg" alt="Table selection: chair, linen, glasses, candelabra and flowers"  style="object-fit:cover;width:533px;height:200px;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 29px)"><h3 style="margin-top:4px;transform:translate(0, 29px)">Floral, Furniture &amp; Tablescape</h3><p class="cap" style="transform:translate(0, 29px)">Creative direction for flowers, furnishings and table settings.</p></div>
-<div class="cell pic" style="gap:8px"><img src="a/e34771bab167a916164ea33f8902eb27_cfa9.jpg" alt="Render of a villa and its dinner courtyard lit at night"  style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 29px)"><h3 style="margin-top:4px;transform:translate(0, 29px)">Lighting &amp; Scenic Design</h3><p class="cap" style="transform:translate(0, 29px)">Atmospheric lighting, installations and visual environments.</p></div>
-<div class="cell pic" style="gap:8px"><img src="a/4c54b8bc142553c760b2ef444623dc05_a89c.jpg" alt="Render of a ceremony aisle between columns with flowers"  style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 29px)"><h3 style="margin-top:4px;transform:translate(0, 29px)">3D Visualizations</h3><p class="cap" style="transform:translate(0, 29px)">Immersive renderings and detailed design presentations.</p></div>
+<div class="cell pic" style="gap:8px"><img src="a/a17dc740f12d842c2b388cd4d4449a6d_4f06.jpg" alt="Moodboard with garden ceremony, flowers and linen tables" style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 20px)"><h3 style="margin-top: 4px; transform: translate(0px, 20px); white-space: nowrap;">Creative Concept &amp; Art Direction</h3><p class="cap" style="transform: translate(0px, 20px); white-space: nowrap;">Moodboards, materials, palettes and artistic direction.</p></div>
+<div class="cell pic" style="gap:8px"><img src="a/3e6005eb642aed8d4a8830e084890150_084e.jpg" alt="Invitation with crest, blush envelope and wax seal" style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 20px)"><h3 style="margin-top: 4px; transform: translate(0px, 20px); white-space: nowrap;">Visual Identity &amp; Stationery</h3><p class="cap" style="transform: translate(0px, 20px); white-space: nowrap;">Monograms, invitation suites, signage and bespoke graphic<br>design concepts.</p></div>
+<div class="cell pic" style="gap:8px"><img src="a/6188faf08e54c860f25eefda39d0e355.webp" alt="Floor plan of a wedding dinner with tables and dance floor" style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 20px)"><h3 style="margin-top: 4px; transform: translate(0px, 20px); white-space: nowrap;">Spatial Design</h3><p class="cap" style="transform: translate(0px, 20px); white-space: nowrap;">Floor plans, guest flow and architectural integration.</p></div>
+<div class="cell pic" style="gap:8px"><img src="a/3b1fd711de3b8bb8fd274b9634637abb_9989.jpg" alt="Table selection: chair, linen, glasses, candelabra and flowers" style="object-fit:cover;width:533px;height:200px;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 29px)"><h3 style="margin-top: 4px; transform: translate(0px, 29px); white-space: nowrap;">Floral, Furniture &amp; Tablescape</h3><p class="cap" style="transform: translate(0px, 29px); white-space: nowrap;">Creative direction for flowers, furnishings and table settings.</p></div>
+<div class="cell pic" style="gap:8px"><img src="a/e34771bab167a916164ea33f8902eb27_cfa9.jpg" alt="Render of a villa and its dinner courtyard lit at night" style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 29px)"><h3 style="margin-top: 4px; transform: translate(0px, 29px); white-space: nowrap;">Lighting &amp; Scenic Design</h3><p class="cap" style="transform: translate(0px, 29px); white-space: nowrap;">Atmospheric lighting, installations and visual environments.</p></div>
+<div class="cell pic" style="gap:8px"><img src="a/4c54b8bc142553c760b2ef444623dc05_a89c.jpg" alt="Render of a ceremony aisle between columns with flowers" style="width:533px;height:200px;object-fit:cover;background:#FFFFFF;border:1px solid #E4DDD2;box-sizing:border-box;transform:translate(0, 29px)"><h3 style="margin-top: 4px; transform: translate(0px, 29px); white-space: nowrap;">3D Visualizations</h3><p class="cap" style="transform: translate(0px, 29px); white-space: nowrap;">Immersive renderings and detailed design presentations.</p></div>
 </div>
-<div style="display:flex;justify-content:space-between;gap:40px"><p class="cap" style="font-size:12px;transform:translate(0, 48px)">Selected concepts and deliverables are defined for each commission in the personalized proposal.</p><p class="cap" style="font-size:12px;transform:translate(0, 48px)">Images: Heja &amp; Boston design project, concepts and 3D visualizations.</p></div>
-<div class="foot"><p>The House of Blooming Eventi</p><p class="pn"></p></div>
+<div style="display:flex;justify-content:space-between;gap:40px"><p class="cap" style="font-size: 12px; transform: translate(0px, 48px); white-space: nowrap;">Selected concepts and deliverables are defined for each commission in the personalized proposal.</p><p class="cap" style="font-size: 12px; transform: translate(0px, 48px); white-space: nowrap;">Images: Heja &amp; Boston design project, concepts and 3D visualizations.</p></div>
+<div class="foot"><p style="white-space: nowrap;">The House of Blooming Eventi</p><p class="pn"></p></div>
 </section>
 
-<section id="inside" style="padding:0;background:#1F1F1D">
-<video class="full" style="object-fit:cover" src="a/770fd5390a678fcdbab18d27c42117ed.mp4" poster="a/a484adbf93c53ee59991f2b045f9dc9b.jpg" aria-label="Film of the design process: trying the table setting, drawing the floor plan, the 3D model, then the finished ceremony and dinner" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><img class="vposter" src="a/a484adbf93c53ee59991f2b045f9dc9b.jpg" alt="" aria-hidden="true">
+<section id="inside" style="padding:0;background:#1F1F1D" class="">
+<video class="full" style="object-fit:cover" src="a/770fd5390a678fcdbab18d27c42117ed.mp4" poster="a/a484adbf93c53ee59991f2b045f9dc9b.jpg" aria-label="Film of the design process: trying the table setting, drawing the floor plan, the 3D model, then the finished ceremony and dinner" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><img class="vposter" src="a/a484adbf93c53ee59991f2b045f9dc9b.jpg" alt="" aria-hidden="true">
 <div class="nostop" style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:rgba(31,31,29,0.02)"></div>
 <div class="shade" style="top:380px;height:700px;background:linear-gradient(to top, rgba(31,31,29,0.92) 0%, rgba(31,31,29,0.72) 50%, rgba(31,31,29,0) 100%)"></div>
 <div class="overtext" style="top:676px;width:1120px;gap:14px">
-<p class="eyebrow"><span class="enum">11</span> · Inside the Atelier</p>
-<h2>A Vision Before <i>It Becomes Reality.</i></h2>
-<p class="cap">Discover how our Design Atelier develops an original creative vision through concept exploration, material studies, spatial planning and immersive visualizations.</p>
-<p class="cap">An intimate look into the creative process behind a Blooming Eventi celebration.</p>
+<p class="eyebrow" style="white-space: nowrap;"><span class="enum">11</span> · Inside the Atelier</p>
+<h2 style="white-space: nowrap;">A Vision Before <i>It Becomes Reality.</i></h2>
+<p class="cap" style="white-space: nowrap;">Discover how our Design Atelier develops an original creative vision through concept exploration, material studies, spatial planning and<br>immersive visualizations.</p>
+<p class="cap" style="white-space: nowrap;">An intimate look into the creative process behind a Blooming Eventi celebration.</p>
 </div>
 <div class="overtext" style="left:1352px;top:706px;width:440px;gap:18px;align-items:flex-end">
-<p class="label" style="text-align:right;translate:0 33px">Heja &amp; Boston · Design project</p>
-<p class="cap" style="font-size:16px;text-align:right;translate:0 33px">3D concept visualization</p>
-<div class="ctabox" style="align-self:flex-end;border-color:#D9C08A;translate:0 33px"><p class="cta"><a target="_blank" rel="noopener" href="https://blooming-eventi.github.io/heja-boston/" style="color:#FBFAF8">Explore the complete project</a></p></div>
+<p class="label" style="text-align: right; translate: 0px 33px; white-space: nowrap;">Heja &amp; Boston · Design project</p>
+<p class="cap" style="font-size: 16px; text-align: right; translate: 0px 33px; white-space: nowrap;">3D concept visualization</p>
+<div class="ctabox" style="align-self:flex-end;border-color:#D9C08A;translate:0 33px"><p class="cta" style="white-space: nowrap;"><a target="_blank" rel="noopener" href="https://blooming-eventi.github.io/heja-boston/" style="color:#FBFAF8">Explore the complete project</a></p></div>
 </div>
-<div class="foot light"><p>The House of Blooming Eventi</p><p class="pn"></p></div>
+<div class="foot light"><p style="white-space: nowrap;">The House of Blooming Eventi</p><p class="pn"></p></div>
 </section>
 
-<section id="concierge">
-<img class="left-photo" src="a/e38959a5edd37c91adcf83c987aab179_a237.jpg" alt="Guests with white paper parasols watch the ceremony, seen from above" style="object-fit:cover;width:460px;box-sizing:border-box" >
+<section id="concierge" class="">
+<img class="left-photo" src="a/e38959a5edd37c91adcf83c987aab179_a237.jpg" alt="Guests with white paper parasols watch the ceremony, seen from above" style="object-fit:cover;width:460px;box-sizing:border-box">
 <div style="position:absolute;left:552px;top:104px;width:1240px;display:flex;flex-direction:column;gap:30px">
-<div class="head"><p class="eyebrow"><span class="enum">12</span> · Private concierge &amp; guest hospitality</p><h2>The Art of <i>Exceptional Hospitality.</i></h2></div>
+<div class="head"><p class="eyebrow" style="white-space: nowrap;"><span class="enum">12</span> · Private concierge &amp; guest hospitality</p><h2 style="white-space: nowrap;">The Art of <i>Exceptional Hospitality.</i></h2></div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px">
-<p class="txt">For a multi-day destination event, guest care requires its own organization. Our dedicated Concierge Team provides a central point of contact for agreed guest arrangements and coordinates information across accommodation, transportation, hosts and the event-planning team.</p>
-<p class="txt">Our role is to help guests understand their options and move confidently through their stay, while keeping the hosts informed of relevant needs and decisions.</p>
+<p class="txt" style="white-space: nowrap;">For a multi-day destination event, guest care requires its own organization. Our<br>dedicated Concierge Team provides a central point of contact for agreed guest<br>arrangements and coordinates information across accommodation, transportation,<br>hosts and the event-planning team.</p>
+<p class="txt" style="white-space: nowrap;">Our role is to help guests understand their options and move confidently through<br>their stay, while keeping the hosts informed of relevant needs and decisions.</p>
 </div>
-<p class="label" style="font-size:16px;transform:translate(0, 33px)">Dedicated Hospitality Services</p>
+<p class="label" style="font-size: 16px; transform: translate(0px, 33px); white-space: nowrap;">Dedicated Hospitality Services</p>
 <div class="grid six" style="gap:30px 32px">
-<div class="svc" style="translate:0 51px"><p class="n">01</p><h3>Dedicated Concierge Team</h3><p class="cap">Named guest-service contact channels, communication and coordination of agreed individual requests during the contracted service period.</p></div>
-<div class="svc" style="translate:0 51px"><p class="n">02</p><h3>Accommodation &amp; Reservations</h3><p class="cap">Hotel/villa recommendations, room-block coordination, rooming lists and special booking requirements.</p></div>
-<div class="svc" style="translate:0 51px"><p class="n">03</p><h3>Travel &amp; Private Transfers</h3><p class="cap">Transfer schedules, airport arrival planning, group transport and coordination with hired drivers and operators.</p></div>
-<div class="svc" style="translate:0 71px"><p class="n">04</p><h3>Guest Communication &amp; Personal Care</h3><p class="cap">Itineraries and event details; agreed family, accessibility, dietary and cultural considerations; updates as plans change.</p></div>
-<div class="svc" style="translate:0 71px"><p class="n">05</p><h3>Curated Destination Experiences</h3><p class="cap">Optional excursions, dining and local experiences tailored to guest interests and availability.</p></div>
-<div class="svc" style="translate:0 71px"><p class="n">06</p><h3>Welcome Gifts &amp; Hospitality</h3><p class="cap">Concept, sourcing coordination and preparation of agreed welcome amenities and in-room touches.</p></div>
+<div class="svc" style="translate:0 51px"><p class="n" style="white-space: nowrap;">01</p><h3 style="white-space: nowrap;">Dedicated Concierge Team</h3><p class="cap" style="white-space: nowrap;">Named guest-service contact channels,<br>communication and coordination of agreed individual<br>requests during the contracted service period.</p></div>
+<div class="svc" style="translate:0 51px"><p class="n" style="white-space: nowrap;">02</p><h3 style="white-space: nowrap;">Accommodation &amp; Reservations</h3><p class="cap" style="white-space: nowrap;">Hotel/villa recommendations, room-block coordination,<br>rooming lists and special booking requirements.</p></div>
+<div class="svc" style="translate:0 51px"><p class="n" style="white-space: nowrap;">03</p><h3 style="white-space: nowrap;">Travel &amp; Private Transfers</h3><p class="cap" style="white-space: nowrap;">Transfer schedules, airport arrival planning, group<br>transport and coordination with hired drivers<br>and operators.</p></div>
+<div class="svc" style="translate:0 71px"><p class="n" style="white-space: nowrap;">04</p><h3 style="white-space: nowrap;">Guest Communication &amp;<br>Personal Care</h3><p class="cap" style="white-space: nowrap;">Itineraries and event details; agreed family,<br>accessibility, dietary and cultural considerations;<br>updates as plans change.</p></div>
+<div class="svc" style="translate:0 71px"><p class="n" style="white-space: nowrap;">05</p><h3 style="white-space: nowrap;">Curated Destination Experiences</h3><p class="cap" style="white-space: nowrap;">Optional excursions, dining and local experiences<br>tailored to guest interests and availability.</p></div>
+<div class="svc" style="translate:0 71px"><p class="n" style="white-space: nowrap;">06</p><h3 style="white-space: nowrap;">Welcome Gifts &amp; Hospitality</h3><p class="cap" style="white-space: nowrap;">Concept, sourcing coordination and preparation of<br>agreed welcome amenities and in-room touches.</p></div>
 </div>
 </div>
-<div class="foot" style="left:552px;width:1240px"><p>The House of Blooming Eventi</p><p class="pn"></p></div>
+<div class="foot" style="left:552px;width:1240px"><p style="white-space: nowrap;">The House of Blooming Eventi</p><p class="pn"></p></div>
 </section>
 
-<section id="stages" style="gap:22px">
-<div class="head"><p class="eyebrow"><span class="enum">13</span> · The planning journey</p><h2>A Thoughtful Journey. <i>An Extraordinary Destination.</i></h2></div>
-<img src="a/bf07c66ed5b7d88fbae9bba3c361ec9b_a089.jpg" alt="Guests at long candlelit tables with white and blush flowers" style="width:1664px;height:206px;object-fit:cover;transform:translate(0, 30px)" >
-<div style="display:grid;grid-template-columns:560px minmax(0,1fr);gap:48px"><h3 style="transform:translate(0, 30px)">Six Stages. One Coordinated Direction.</h3><p class="cap" style="font-size:16px;transform:translate(0, 30px)">Our process balances personal guidance with structured project management. Each stage clarifies the decisions ahead, the information required and the professionals responsible for delivery.</p></div>
+<section id="stages" style="gap:22px" class="">
+<div class="head"><p class="eyebrow" style="white-space: nowrap;"><span class="enum">13</span> · The planning journey</p><h2 style="white-space: nowrap;">A Thoughtful Journey. <i>An Extraordinary Destination.</i></h2></div>
+<img src="a/bf07c66ed5b7d88fbae9bba3c361ec9b_a089.jpg" alt="Guests at long candlelit tables with white and blush flowers" style="width:1664px;height:206px;object-fit:cover;transform:translate(0, 30px)">
+<div style="display:grid;grid-template-columns:560px minmax(0,1fr);gap:48px"><h3 style="transform: translate(0px, 30px); white-space: nowrap;">Six Stages. One Coordinated Direction.</h3><p class="cap" style="font-size: 16px; transform: translate(0px, 30px); white-space: nowrap;">Our process balances personal guidance with structured project management. Each stage clarifies the decisions ahead, the information required and<br>the professionals responsible for delivery.</p></div>
 <div class="grid stages" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:28px">
-<div class="svc" style="translate:0 34px"><p class="n">01</p><h3>Discovery &amp; Understanding</h3><p class="cap" style="font-size:14px">We explore your vision, priorities, cultural traditions, guest expectations, preferred destinations and overall investment.</p></div>
-<div class="svc" style="translate:0 34px"><p class="n">02</p><h3>Destination &amp; Venue Selection</h3><p class="cap" style="font-size:14px">We curate suitable locations, organize site inspections, evaluate practical requirements and guide the venue selection process.</p></div>
-<div class="svc" style="translate:0 34px"><p class="n">03</p><h3>Planning Foundations</h3><p class="cap" style="font-size:14px">We develop the budget framework, planning milestones, supplier strategy, working timeline and client approval process.</p></div>
-<div class="svc" style="translate:0 34px"><p class="n">04</p><h3>Creative Direction &amp; Design</h3><p class="cap" style="font-size:14px">Our Atelier presents the agreed creative concepts, visual identity, spatial layouts and visualizations for review and approval.</p></div>
-<div class="svc" style="translate:0 34px"><p class="n">05</p><h3>Detailed Planning &amp; Preparation</h3><p class="cap" style="font-size:14px">We coordinate contracted suppliers, guest hospitality, production schedules and outstanding decisions; formalize on-site roles and contingencies.</p></div>
-<div class="svc" style="translate:0 34px"><p class="n">06</p><h3>Production &amp; Celebration</h3><p class="cap" style="font-size:14px">The assigned lead team directs the agreed on-site schedule, briefs suppliers and coordinates the event programme.</p></div>
+<div class="svc" style="translate:0 34px"><p class="n" style="white-space: nowrap;">01</p><h3 style="white-space: nowrap;">Discovery &amp;<br>Understanding</h3><p class="cap" style="font-size: 14px; white-space: nowrap;">We explore your vision, priorities,<br>cultural traditions, guest expectations,<br>preferred destinations and<br>overall investment.</p></div>
+<div class="svc" style="translate:0 34px"><p class="n" style="white-space: nowrap;">02</p><h3 style="white-space: nowrap;">Destination &amp; Venue<br>Selection</h3><p class="cap" style="font-size: 14px; white-space: nowrap;">We curate suitable locations, organize<br>site inspections, evaluate practical<br>requirements and guide the venue<br>selection process.</p></div>
+<div class="svc" style="translate:0 34px"><p class="n" style="white-space: nowrap;">03</p><h3 style="white-space: nowrap;">Planning Foundations</h3><p class="cap" style="font-size: 14px; white-space: nowrap;">We develop the budget framework,<br>planning milestones, supplier<br>strategy, working timeline and client<br>approval process.</p></div>
+<div class="svc" style="translate:0 34px"><p class="n" style="white-space: nowrap;">04</p><h3 style="white-space: nowrap;">Creative Direction<br>&amp; Design</h3><p class="cap" style="font-size: 14px; white-space: nowrap;">Our Atelier presents the agreed<br>creative concepts, visual identity, spatial<br>layouts and visualizations for review<br>and approval.</p></div>
+<div class="svc" style="translate:0 34px"><p class="n" style="white-space: nowrap;">05</p><h3 style="white-space: nowrap;">Detailed Planning &amp;<br>Preparation</h3><p class="cap" style="font-size: 14px; white-space: nowrap;">We coordinate contracted suppliers,<br>guest hospitality, production schedules<br>and outstanding decisions; formalize on-<br>site roles and contingencies.</p></div>
+<div class="svc" style="translate:0 34px"><p class="n" style="white-space: nowrap;">06</p><h3 style="white-space: nowrap;">Production &amp;<br>Celebration</h3><p class="cap" style="font-size: 14px; white-space: nowrap;">The assigned lead team directs the<br>agreed on-site schedule, briefs suppliers<br>and coordinates the event programme.</p></div>
 </div>
-<div class="panel" style="display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;padding:20px 28px;transform:translate(0, 53px);translate:0 10px"><h3>Personally Guided. Professionally Managed.</h3><p class="cap">You will have a dedicated planning contact supported by the creative and production specialists allocated to your commission. Your proposal sets out lead responsibilities, the agreed team structure, key milestones, communication approach and on-site coverage, so you know who is accountable at every stage.</p></div>
-<div class="foot"><p>The House of Blooming Eventi</p><p class="pn"></p></div>
+<div class="panel" style="display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;padding:20px 28px;transform:translate(0, 53px);translate:0 10px"><h3 style="white-space: nowrap;">Personally Guided.<br>Professionally Managed.</h3><p class="cap" style="white-space: nowrap;">You will have a dedicated planning contact supported by the creative and production specialists allocated to your commission. Your proposal sets out lead responsibilities, the<br>agreed team structure, key milestones, communication approach and on-site coverage, so you know who is accountable at every stage.</p></div>
+<div class="foot"><p style="white-space: nowrap;">The House of Blooming Eventi</p><p class="pn"></p></div>
 </section>
 
-<section id="investment">
+<section id="investment" class="">
 <img class="bleed" src="a/5bf64672794b478a171b1ba97482f55f.jpg" alt="Dinner tables with white cloths, cane chairs, tall candelabra and flowers in front of a villa" style="width:440px;box-sizing:border-box">
 <div style="width:1260px;display:flex;flex-direction:column;gap:32px">
-<div class="head"><p class="eyebrow"><span class="enum">14</span> · Your private investment</p><h2>An Investment <i>in the Extraordinary.</i></h2></div>
-<p class="txt">Every commission is scoped around its event programme, creative ambitions, guest requirements and production complexity. We price our professional work separately from the third-party costs of staging and hosting the celebration.</p>
+<div class="head"><p class="eyebrow" style="white-space: nowrap;"><span class="enum">14</span> · Your private investment</p><h2 style="white-space: nowrap;">An Investment <i>in the Extraordinary.</i></h2></div>
+<p class="txt" style="white-space: nowrap;">Every commission is scoped around its event programme, creative ambitions, guest requirements and production complexity. We price our professional work separately from the<br>third-party costs of staging and hosting the celebration.</p>
 <div class="grid six" style="gap:36px">
-<div class="svc" style="translate:0 20px"><p class="n">01</p><h3 style="min-height:58px;box-sizing:border-box">Signature Event Planning &amp; Design</h3><p class="price">From € <span class="tbd">[to be defined]</span></p><p class="cap">The principal celebration: full-service planning and project direction, in-house creative leadership, specified Atelier deliverables, supplier management, production preparation and agreed on-site coordination. The fee covers the professional scope stated in your proposal, not a predetermined venue or supplier budget.</p></div>
-<div class="svc" style="translate:0 20px"><p class="n">02</p><h3 style="min-height:58px;box-sizing:border-box">Additional Event Planning</h3><p class="price">From € <span class="tbd">[to be defined]</span> per event</p><p class="cap">Separate welcome celebrations, cultural ceremonies, rehearsal dinners, pool parties and farewell gatherings. The fee depends on each event’s scale and includes only the design, planning, production and on-site requirements specified for that event.</p></div>
-<div class="svc" style="translate:0 20px"><p class="n">03</p><h3 style="min-height:58px;box-sizing:border-box">Private Concierge &amp; Guest Hospitality</h3><p class="price">From € <span class="tbd">[to be defined]</span></p><p class="cap">The dedicated guest-service team and agreed accommodation, travel, communication and hospitality coordination. Its fee is tailored to the guest numbers, service period, requested services and staffing requirements.</p></div>
+<div class="svc" style="translate:0 20px"><p class="n" style="white-space: nowrap;">01</p><h3 style="min-height: 58px; box-sizing: border-box; white-space: nowrap;">Signature Event Planning &amp; Design</h3><p class="price" style="white-space: nowrap;">From € <span class="tbd">[to be defined]</span></p><p class="cap" style="white-space: nowrap;">The principal celebration: full-service planning and<br>project direction, in-house creative leadership,<br>specified Atelier deliverables, supplier management,<br>production preparation and agreed on-site<br>coordination. The fee covers the professional scope<br>stated in your proposal, not a predetermined venue or<br>supplier budget.</p></div>
+<div class="svc" style="translate:0 20px"><p class="n" style="white-space: nowrap;">02</p><h3 style="min-height: 58px; box-sizing: border-box; white-space: nowrap;">Additional Event Planning</h3><p class="price" style="white-space: nowrap;">From € <span class="tbd">[to be defined]</span> per event</p><p class="cap" style="white-space: nowrap;">Separate welcome celebrations, cultural ceremonies,<br>rehearsal dinners, pool parties and farewell gatherings.<br>The fee depends on each event’s scale and includes<br>only the design, planning, production and on-site<br>requirements specified for that event.</p></div>
+<div class="svc" style="translate:0 20px"><p class="n" style="white-space: nowrap;">03</p><h3 style="min-height: 58px; box-sizing: border-box; white-space: nowrap;">Private Concierge &amp;<br>Guest Hospitality</h3><p class="price" style="white-space: nowrap;">From € <span class="tbd">[to be defined]</span></p><p class="cap" style="white-space: nowrap;">The dedicated guest-service team and agreed<br>accommodation, travel, communication and<br>hospitality coordination. Its fee is tailored to the guest<br>numbers, service period, requested services and<br>staffing requirements.</p></div>
 </div>
-<div class="panel" style="transform:translate(0, 50px)"><h3>Clarity From the Outset</h3><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px"><p class="cap">Your personalized proposal sets out the event dates and hours, professional deliverables, design presentation and revision scope, dedicated team, on-site coverage, third-party cost assumptions, payment schedule and change-request process.</p><p class="cap">All professional fees are exclusive of applicable VAT. Venue hire, catering, accommodation, transport, rentals, fabrication, printing, external suppliers and related third-party expenses are additional unless expressly stated as included.</p></div></div>
+<div class="panel" style="transform:translate(0, 50px)"><h3 style="white-space: nowrap;">Clarity From the Outset</h3><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px"><p class="cap" style="white-space: nowrap;">Your personalized proposal sets out the event dates and hours, professional<br>deliverables, design presentation and revision scope, dedicated team, on-<br>site coverage, third-party cost assumptions, payment schedule and change-<br>request process.</p><p class="cap" style="white-space: nowrap;">All professional fees are exclusive of applicable VAT. Venue hire, catering,<br>accommodation, transport, rentals, fabrication, printing, external suppliers and<br>related third-party expenses are additional unless expressly stated as included.</p></div></div>
 </div>
-<div class="foot half" style="width:1260px"><p>The House of Blooming Eventi</p><p class="pn"></p></div>
+<div class="foot half" style="width:1260px"><p style="white-space: nowrap;">The House of Blooming Eventi</p><p class="pn"></p></div>
 </section>
 
-<section id="faq">
-<div class="head"><p class="eyebrow"><span class="enum">15</span> · Frequently asked questions</p><h2>A Few Things You <i>May Wish to Know.</i></h2></div>
+<section id="faq" class="">
+<div class="head"><p class="eyebrow" style="white-space: nowrap;"><span class="enum">15</span> · Frequently asked questions</p><h2 style="white-space: nowrap;">A Few Things You <i>May Wish to Know.</i></h2></div>
 <div class="grid six" style="gap:48px 56px;padding-top:12px">
-<div class="svc" style="gap:12px;translate:0 60px"><p class="n">01</p><h3 style="font-size:25px;min-height:64px;box-sizing:border-box">Can you organize our entire celebration while we live abroad?</h3><p class="cap" style="line-height:1.55;font-size:14px">Absolutely. International destination planning is at the heart of our expertise. Through virtual meetings, structured communication, carefully curated recommendations and coordinated planning milestones, we manage the entire process regardless of where you are based.</p></div>
-<div class="svc" style="gap:12px;translate:0 60px"><p class="n">02</p><h3 style="font-size:25px;min-height:64px;box-sizing:border-box">Will we have a dedicated planner throughout the process?</h3><p class="cap" style="line-height:1.55;font-size:14px">Yes. Every celebration has a dedicated planning contact, supported by the creative and production team assigned to the commission. Your personalized proposal specifies team responsibilities, communication and on-site coverage.</p></div>
-<div class="svc" style="gap:12px;translate:0 60px"><p class="n">03</p><h3 style="font-size:25px;min-height:64px;box-sizing:border-box">How involved will we need to be throughout the planning process?</h3><p class="cap" style="line-height:1.55;font-size:14px">Our role is to take care of the complexity while ensuring you remain involved in the decisions that matter most. We present carefully considered options, provide professional guidance and manage the organizational details, allowing you to enjoy the creative journey without becoming overwhelmed by it.</p></div>
-<div class="svc" style="gap:12px;translate:0 80px"><p class="n">04</p><h3 style="font-size:25px;min-height:64px;box-sizing:border-box">Is the Design Atelier included in your planning fee?</h3><p class="cap" style="line-height:1.55;font-size:14px">Our Signature Event Planning &amp; Design service includes the creative scope specified in your proposal. Any concepts, 3D visualizations, visual identity or stationery design deliverables are individually agreed, as are presentation and revision rounds.</p></div>
-<div class="svc" style="gap:12px;translate:0 80px"><p class="n">05</p><h3 style="font-size:25px;min-height:64px;box-sizing:border-box">How many weddings do you plan each year?</h3><p class="cap" style="line-height:1.55;font-size:14px">To preserve the level of care, discretion and creative attention for which Blooming Eventi is known, we intentionally accept a maximum of eight weddings per year. This allows us to remain selective and give each commission the dedicated attention it deserves.</p></div>
-<div class="svc" style="gap:12px;translate:0 80px"><p class="n">06</p><h3 style="font-size:25px;min-height:64px;box-sizing:border-box">How do we begin working with Blooming Eventi?</h3><p class="cap" style="line-height:1.55;font-size:14px">We begin with a private consultation to understand your vision, destination, expectations and the scope of your celebration. Following our conversation, we prepare a personalized proposal outlining our services, professional investment and the next steps.</p></div>
+<div class="svc" style="gap:12px;translate:0 60px"><p class="n" style="white-space: nowrap;">01</p><h3 style="font-size: 25px; min-height: 64px; box-sizing: border-box; white-space: nowrap;">Can you organize our entire celebration<br>while we live abroad?</h3><p class="cap" style="line-height: 1.55; font-size: 14px; white-space: nowrap;">Absolutely. International destination planning is at the heart of our expertise.<br>Through virtual meetings, structured communication, carefully curated<br>recommendations and coordinated planning milestones, we manage the entire<br>process regardless of where you are based.</p></div>
+<div class="svc" style="gap:12px;translate:0 60px"><p class="n" style="white-space: nowrap;">02</p><h3 style="font-size: 25px; min-height: 64px; box-sizing: border-box; white-space: nowrap;">Will we have a dedicated planner<br>throughout the process?</h3><p class="cap" style="line-height: 1.55; font-size: 14px; white-space: nowrap;">Yes. Every celebration has a dedicated planning contact, supported by the creative<br>and production team assigned to the commission. Your personalized proposal<br>specifies team responsibilities, communication and on-site coverage.</p></div>
+<div class="svc" style="gap:12px;translate:0 60px"><p class="n" style="white-space: nowrap;">03</p><h3 style="font-size: 25px; min-height: 64px; box-sizing: border-box; white-space: nowrap;">How involved will we need to be throughout<br>the planning process?</h3><p class="cap" style="line-height: 1.55; font-size: 14px; white-space: nowrap;">Our role is to take care of the complexity while ensuring you remain involved in the<br>decisions that matter most. We present carefully considered options, provide<br>professional guidance and manage the organizational details, allowing you to enjoy<br>the creative journey without becoming overwhelmed by it.</p></div>
+<div class="svc" style="gap:12px;translate:0 80px"><p class="n" style="white-space: nowrap;">04</p><h3 style="font-size: 25px; min-height: 64px; box-sizing: border-box; white-space: nowrap;">Is the Design Atelier included in your<br>planning fee?</h3><p class="cap" style="line-height: 1.55; font-size: 14px; white-space: nowrap;">Our Signature Event Planning &amp; Design service includes the creative scope<br>specified in your proposal. Any concepts, 3D visualizations, visual identity or<br>stationery design deliverables are individually agreed, as are presentation and<br>revision rounds.</p></div>
+<div class="svc" style="gap:12px;translate:0 80px"><p class="n" style="white-space: nowrap;">05</p><h3 style="font-size: 25px; min-height: 64px; box-sizing: border-box; white-space: nowrap;">How many weddings do you plan<br>each year?</h3><p class="cap" style="line-height: 1.55; font-size: 14px; white-space: nowrap;">To preserve the level of care, discretion and creative attention for which Blooming<br>Eventi is known, we intentionally accept a maximum of eight weddings per year.<br>This allows us to remain selective and give each commission the dedicated<br>attention it deserves.</p></div>
+<div class="svc" style="gap:12px;translate:0 80px"><p class="n" style="white-space: nowrap;">06</p><h3 style="font-size: 25px; min-height: 64px; box-sizing: border-box; white-space: nowrap;">How do we begin working with<br>Blooming Eventi?</h3><p class="cap" style="line-height: 1.55; font-size: 14px; white-space: nowrap;">We begin with a private consultation to understand your vision, destination,<br>expectations and the scope of your celebration. Following our conversation, we<br>prepare a personalized proposal outlining our services, professional investment<br>and the next steps.</p></div>
 </div>
-<div class="foot"><p>The House of Blooming Eventi</p><p class="pn"></p></div>
+<div class="foot"><p style="white-space: nowrap;">The House of Blooming Eventi</p><p class="pn"></p></div>
 </section>
 
 <section id="invitation" class="cover" style="padding:0;background:#1F1F1D">
-<video class="full" style="object-fit:cover" src="a/a4ae10fc504c84197840bbcf701fc8a5.mp4" poster="a/c5f449d1355e67371a85d6a8fe7d5125.jpg" aria-label="Film of Sophie and Cyrus's wedding at Villa Bettoni on Lake Garda: dinner, garden, dancing and fireworks" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><img class="vposter" src="a/c5f449d1355e67371a85d6a8fe7d5125.jpg" alt="" aria-hidden="true">
+<video class="full" style="object-fit:cover" src="a/a4ae10fc504c84197840bbcf701fc8a5.mp4" poster="a/c5f449d1355e67371a85d6a8fe7d5125.jpg" aria-label="Film of Sophie and Cyrus's wedding at Villa Bettoni on Lake Garda: dinner, garden, dancing and fireworks" muted="" loop="" playsinline="" webkit-playsinline="" disablepictureinpicture="" disableremoteplayback="" controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" preload="auto"></video><img class="vposter" src="a/c5f449d1355e67371a85d6a8fe7d5125.jpg" alt="" aria-hidden="true">
 <div class="shade" style="left:0;top:0;width:1920px;height:1080px;background:rgba(31,31,29,0.55)"></div>
 <div class="shade" style="top:560px;height:520px;background:linear-gradient(to top, rgba(31,31,29,0.8) 0%, rgba(31,31,29,0.5) 45%, rgba(31,31,29,0) 100%)"></div>
 <img src="a/d06ffcb09f074e58cfd014a0afc8d96c.png" alt="Blooming Eventi logo, wedding and event planner" style="position:absolute;left:792px;top:850px;width:336px;height:160px;object-fit:contain">
 <div class="center" style="position:absolute;left:210px;top:277px;width:1500px;display:flex;flex-direction:column;align-items:center;gap:30px;color:#FBFAF8">
-<p style="font-size:22px;letter-spacing:9px;text-transform:uppercase;text-align:center">An invitation to begin</p>
-<h1 style="font-weight:300;text-align:center;color:#FBFAF8;font-family:Zodiak, Georgia, serif;line-height:1.15;font-size:78px;font-style:normal;letter-spacing:0;text-transform:none">Something Extraordinary<br><i>Begins Here.</i></h1>
+<p style="font-size: 22px; letter-spacing: 9px; text-transform: uppercase; text-align: center; white-space: nowrap;">An invitation to begin</p>
+<h1 style="font-weight: 300; text-align: center; color: rgb(251, 250, 248); font-family: Zodiak, Georgia, serif; line-height: 1.15; font-size: 78px; font-style: normal; letter-spacing: 0px; text-transform: none; white-space: nowrap;">Something Extraordinary<br><i>Begins Here.</i></h1>
 <div style="width:120px;border-top:2px solid #C9B27C"></div>
-<p style="font-family:Zodiak, Georgia, serif;font-style:italic;font-size:34px;line-height:1.3;text-align:center">We look forward to welcoming you into the world of Blooming Eventi.</p>
+<p style="font-family: Zodiak, Georgia, serif; font-style: italic; font-size: 34px; line-height: 1.3; text-align: center; white-space: nowrap;">We look forward to welcoming you into the world of Blooming Eventi.</p>
 </div>
 <div class="overtext" style="left:210px;top:696px;width:1500px;align-items:center">
-<div class="ctabox" style="align-self:center;border-color:#D0AE62;padding:24px 56px"><p class="cta" style="font-size:20px;font-weight:400;color:#fbfaf8"><a target="_blank" rel="noopener" href="https://www.bloomingeventi.it/" style="text-decoration:none">Begin your private enquiry</a></p></div>
+<div class="ctabox" style="align-self:center;border-color:#D0AE62;padding:24px 56px"><p class="cta" style="font-size: 20px; font-weight: 400; color: rgb(251, 250, 248); white-space: nowrap;"><a target="_blank" rel="noopener" href="https://www.bloomingeventi.it/" style="text-decoration:none">Begin your private enquiry</a></p></div>
 </div>
 </section>
 
@@ -594,7 +610,11 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
 <script>
 const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=0;
 S.forEach((s,k)=>s.querySelectorAll('.pn').forEach(p=>p.dataset.n=String(k+1).padStart(2,'0')));
-function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+const B=document.body,touch=matchMedia('(hover:none) and (pointer:coarse)').matches;let rot=false;B.classList.toggle('touch',touch);
+const zoomed=()=>window.visualViewport&&visualViewport.scale>1.05;
+function fit(){if(zoomed())return;const W=innerWidth,H=innerHeight,p=H>W;if(!p)rot=false;B.classList.toggle('port',p);B.classList.toggle('land',!p);B.classList.toggle('rot',rot);B.style.setProperty('--h',H+'px');
+ const k=rot?Math.min(H/1920,W/1080):Math.min(W/1920,H/1080);st.style.transform=`translate(-50%,-50%) ${rot?'rotate(90deg) ':''}scale(${k})`}
+addEventListener('orientationchange',()=>setTimeout(fit,300));
 addEventListener('resize',fit);fit();
 function go(n,first){n=Math.max(0,Math.min(S.length-1,n));
  S.forEach(s=>{s.classList.remove('on','fadein');s.querySelectorAll('video').forEach(v=>v.pause())});
@@ -607,12 +627,13 @@ addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown','Ente
  else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f')fs()});
 document.getElementById('next').onclick=e=>{e.stopPropagation();go(i+1)};
 document.getElementById('prev').onclick=e=>{e.stopPropagation();go(i-1)};
-function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+function fs(){if(touch&&innerHeight>innerWidth){rot=!rot;fit();wake();return}if(!document.documentElement.requestFullscreen)return;document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
 document.getElementById('fs').onclick=e=>{e.stopPropagation();fs()};
-document.addEventListener('click',e=>{if(e.target.closest('#ui,a'))return;go(e.clientX>innerWidth*0.33?i+1:i-1)});
-let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
-addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);tx=null});
-const ui=document.getElementById('ui');let t;addEventListener('mousemove',()=>{ui.classList.add('show');clearTimeout(t);t=setTimeout(()=>ui.classList.remove('show'),2000)});
+document.addEventListener('click',e=>{if(e.target.closest('#ui,a'))return;if(zoomed())return;go((rot?e.clientY>innerHeight*0.33:e.clientX>innerWidth*0.33)?i+1:i-1)});
+let tx=null;const at=e=>rot?e.clientY:e.clientX;
+addEventListener('touchstart',e=>{tx=e.touches.length>1||zoomed()?null:at(e.touches[0]);wake()},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=at(e.changedTouches[0])-tx;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);tx=null});
+const ui=document.getElementById('ui');let t;function wake(){ui.classList.add('show');clearTimeout(t);t=setTimeout(()=>ui.classList.remove('show'),3000)}addEventListener('mousemove',wake);
 go((parseInt(location.hash.slice(1))||1)-1,true);
 </script>
 </body></html>
